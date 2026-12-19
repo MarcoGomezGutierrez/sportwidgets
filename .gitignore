@@ -2,3 +2,10 @@
 *.key
 .env
 secrets*
+
+# personal test data
+activities*.json
+preview*.svg
+preview*.png
+state-*.svg
+mine.svg
