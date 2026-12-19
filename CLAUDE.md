@@ -30,7 +30,7 @@ Sports widgets for iPhone built with **Scriptable** (JavaScript) and Garmin data
 ```
 widgets/weekly-km/   weekly km widget (done and tested on iPhone)
 widgets/runpet/      evolving pet (in development)
-tools/               garmin-token-test.js
+tools/               garmin-token-test.js, build-runpet.js
 ```
 
 ## runpet: the evolving pet (in development)
@@ -38,7 +38,11 @@ Idea: a pet that evolves with your km, gym sessions, pace and streak. If you sto
 
 Files in `widgets/runpet/`:
 - `beast-generator.js`: draws the "Beast" species (28x28 grid, rectangles only). `build(form 1-10, {speed,endurance,strength} 0-3, level 1-50)` -> grid; `toSvg(grid, scale)`.
-- `runpet-engine.js`: pure engine. `simulate(activities, {birth, today, pauses, cfg})` -> state. Tunables live in `CFG`.
+- `runpet-engine.js`: pure engine. `simulate(activities, {birth, today, pauses, cfg})` -> state. Tunables live in `CFG`. Incremental API: `initState(birth)`, `advance(state, activities, toDate)` (returns a new JSON-serializable state, never mutates), `summarize(state)`. `simulate` = `summarize(advance(initState(...)))`.
+- `runpet-sync.js`: checkpoint logic with injected network and storage (testable in Node). `sync({today, birth, fetchRange, store, budget, gymKeys})`.
+- `runpet-widget.js`: Scriptable adapter (Keychain, Request, DrawContext, layouts, i18n). Only runs inside Scriptable.
+- `runpet.js`: **GENERATED** single file to paste into Scriptable. Build with `node tools/build-runpet.js` after editing any module; commit it together with the sources.
+- `test-incremental.js`, `test-sync.js`: chunked advance equals full simulation; checkpoint, birth and offline behavior with a fake Garmin API.
 - `garmin-fetch.js`: downloads your activities to `activities.json` (key typed hidden or from `GARMIN_API_KEY`).
 - `runpet-preview.js`: simulates the pet and draws `preview.svg` (medium A, medium B, small). `--demo` uses made-up data.
 - `test-engine.js`, `calibrate.js`: tests and difficulty table with made-up data.
@@ -59,15 +63,24 @@ Activity format: `{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}`. Pet state
 - Widget layouts: A = pet as protagonist (XP, health, streak); B = pet + weekly bars with a dumbbell icon on gym days (medium/large); small is always A. The user picks species, layout and palette by Parameter (e.g. `beast,A,arcade`).
 - Species: Beast (done), Cute and Monster (pending, same system).
 
+### Birth, checkpoint and history (decided)
+- By default the pet is **born the day it is created** (first run), like a game. It ignores older history.
+- The 4th widget Parameter `birth=YYYY-MM-DD` (e.g. `beast,a,arcade,2026-01-01`) overrides it: the pet is born then and the history since that day is loaded. Invalid or future dates are ignored. Removing the Parameter keeps the stored birth; changing it rebuilds the pet.
+- The checkpoint (engine state, small JSON) lives in `runpet-checkpoint.json` in Scriptable documents. It covers up to today-7 days; the last days are replayed on a copy every run (today is not finished, the watch may sync late). Each refresh = 1 request of ~7 days.
+- Old history loads in 14-day chunks: widget runs do at most 6 chunks per refresh (`pending` shows LOADING); running the script inside Scriptable has no limit.
+- The checkpoint is rebuilt (keeping the birth date) when the schema or `CFG` changes. Offline: the last result is drawn with an OFFLINE tag.
+- `pauses` are not stored in the checkpoint; if they become a Parameter, a change must trigger a rebuild.
+
 ### Pending
 1. Draw the states: worried, sick, critical, dead (ghost/tombstone) and an evolution effect.
 2. Forms 1-3 look too similar; maybe more forms.
-3. Scriptable adapter: read Garmin, `simulate`, draw the widget (layouts A/B) with the same generator.
-4. Pick species/layout/palette by Parameter; i18n es/en (`Device.language()`); km/miles option.
+3. ~~Scriptable adapter~~ DONE (`runpet-widget.js`, layouts A/B, small/medium/large). To test on a real iPhone: pay attention to widget run time, gym `typeKey` (`GYM_KEYS`) and the look of the large size.
+4. ~~Parameter for species/layout/palette/birth and i18n es/en~~ DONE (palettes: arcade, paper). Pending: km/miles option, more palettes.
 5. README with the evolution flow diagram and the rules above.
 6. Hall of fame screen; the other two species.
-7. Tune thresholds and difficulty (`CFG`) with real Garmin data.
-8. Translate the existing weekly-km widget to the English rules: file `weekly-km.js`, Parameter `style,athlete,pose`, style value `paper` instead of `papel`, English identifiers and messages.
+7. Decide: during a long break a reborn pet dies again every ~8 days (42 deaths in a 150-day break in test-incremental), which would flood the hall of fame. Options: stay dead until the next activity, or cap rebirths.
+8. Tune thresholds and difficulty (`CFG`) with real Garmin data.
+9. Translate the existing weekly-km widget to the English rules: file `weekly-km.js`, Parameter `style,athlete,pose`, style value `paper` instead of `papel`, English identifiers and messages.
 
 ## Test flow with real Garmin data (on the computer)
 1. `node garmin-fetch.js --from=2026-09-01` -> creates `activities.json` (date, type, km, seconds; no GPS, no names). Prints the `typeKey`s found so you can decide which ones count as gym.

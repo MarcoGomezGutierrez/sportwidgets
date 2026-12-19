@@ -28,22 +28,32 @@ const median=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=Math
 const tierOf=(v,th)=>th.filter(x=>v>=x).length;
 function newPet(born,xp){return{born,xp,weekKey:null,weekKm:0,km:0,fastRuns:0,gymSessions:0,streak:0,idle:0,health:100,dead:false,diedOn:null}}
 
-// activities: [{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}]
-// opts: {birth, today, pauses:[{from,to}], cfg}
-function simulate(activities,opts){
+// ---- Incremental API ----
+// The state is plain JSON, so it can be stored (checkpoint) and advanced later with only the new days.
+// state: {next:'YYYY-MM-DD' (first unprocessed day), pet, runs (last 56 days), graveyard}
+function initState(birth){return{next:birth,pet:newPet(birth,0),runs:[],graveyard:[]}}
+
+// Processes every day from state.next to toDate (inclusive) and returns a NEW state (the input is not modified).
+// activities: [{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}] (dates outside the range are ignored)
+// opts: {pauses:[{from,to}], cfg}
+function advance(state,activities,toDate,opts){
+  opts=opts||{};
   const cfg=Object.assign({},CFG,opts.cfg||{});
+  const st=JSON.parse(JSON.stringify(state));
+  if(toDate<st.next)return st;
+  let pet=st.pet,runs=st.runs;const graveyard=st.graveyard; // runs: {date,pace,km}
   const byDay={};
-  activities.forEach(a=>{const d=byDay[a.date]||(byDay[a.date]={km:0,minutes:0,gym:false});
+  activities.forEach(a=>{if(a.date<st.next||a.date>toDate)return;
+    const d=byDay[a.date]||(byDay[a.date]={km:0,minutes:0,gym:false});
     if(a.type==='gym')d.gym=true;else{d.km+=a.km||0;d.minutes+=a.minutes||0}});
   const pauses=opts.pauses||[];
   const inPause=d=>pauses.some(p=>d>=p.from&&d<=p.to);
-  let pet=newPet(opts.birth,0);
-  const graveyard=[],runs=[]; // runs: {date,pace,km}
-  const n=diffDays(opts.birth,opts.today);
+  const n=diffDays(st.next,toDate);
   for(let i=0;i<=n;i++){
-    const d=addDays(opts.birth,i);
-    if(pet.dead&&d>pet.diedOn){pet=newPet(d,graveyard[graveyard.length-1].xp*cfg.inheritFraction);runs.length=0}
+    const d=addDays(st.next,i);
+    if(pet.dead&&d>pet.diedOn){pet=newPet(d,graveyard[graveyard.length-1].xp*cfg.inheritFraction);runs=[]}
     if(pet.dead)continue;
+    runs=runs.filter(r=>diffDays(r.date,d)<=56); // only the last 8 weeks matter for the pace baseline
     const day=byDay[d]||{km:0,minutes:0,gym:false};
     const active=day.km>=cfg.minKm||day.gym;
     if(active){
@@ -51,8 +61,7 @@ function simulate(activities,opts){
       pet.streak++;pet.idle=0;
       let xp=0;
       if(day.km>=cfg.minKm){
-        const recent=runs.filter(r=>diffDays(r.date,d)<=56);
-        const basePace=median(recent.filter(r=>r.pace).map(r=>r.pace));
+        const basePace=median(runs.filter(r=>r.pace).map(r=>r.pace));
         let bonus=0;
         if(day.minutes>0&&basePace){const pace=day.minutes/day.km,rel=(basePace-pace)/basePace;
           bonus=Math.max(0,Math.min(cfg.paceBonusMax,rel*2));
@@ -76,6 +85,14 @@ function simulate(activities,opts){
       }
     }
   }
+  st.pet=pet;st.runs=runs;st.next=addDays(toDate,1);
+  return st;
+}
+
+// Turns a state into the public pet description used by the widgets.
+function summarize(state,cfgOverride){
+  const cfg=Object.assign({},CFG,cfgOverride||{});
+  const pet=state.pet,graveyard=state.graveyard;
   const L=levelFromXp(pet.xp),form=formFromLevel(L);
   const tiers={speed:tierOf(pet.fastRuns,cfg.speedTiers),endurance:tierOf(pet.km,cfg.enduranceTiers),strength:tierOf(pet.gymSessions,cfg.strengthTiers)};
   let mood='happy';
@@ -87,4 +104,10 @@ function simulate(activities,opts){
     km:Math.round(pet.km*10)/10,gymSessions:pet.gymSessions,fastRuns:pet.fastRuns,
     dead:pet.dead,daysToDeath:daysToDeath(L),graveyard};
 }
-if(typeof module!=='undefined')module.exports={simulate,CFG,FORM_START_LEVELS,xpForLevel,levelFromXp,formFromLevel,daysToDeath,addDays,diffDays};
+
+// One-shot simulation from birth to today (same result as advancing in several steps).
+// opts: {birth, today, pauses:[{from,to}], cfg}
+function simulate(activities,opts){
+  return summarize(advance(initState(opts.birth),activities,opts.today,{pauses:opts.pauses,cfg:opts.cfg}),opts.cfg);
+}
+if(typeof module!=='undefined')module.exports={simulate,initState,advance,summarize,CFG,FORM_START_LEVELS,xpForLevel,levelFromXp,formFromLevel,daysToDeath,addDays,diffDays};
