@@ -37,6 +37,7 @@ tools/               garmin-token-test.js, build-runpet.js
 Idea: a pet that evolves with your km, gym sessions, pace and streak. If you stop, it gets worried, sick and dies; then a new one is born. It motivates you to keep training.
 
 Files in `widgets/runpet/`:
+- `README.md`: how the pet works, evolution flow diagram, checkpoint, Parameters and the ideas backlog. Update it when rules change.
 - `beast-generator.js`: draws the "Beast" species (28x28 grid, rectangles only). `build(form 1-10, {speed,endurance,strength} 0-3, level 1-50)` -> grid; `toSvg(grid, scale)`.
 - `runpet-engine.js`: pure engine. `simulate(activities, {birth, today, pauses, cfg})` -> state. Tunables live in `CFG`. Incremental API: `initState(birth)`, `advance(state, activities, toDate)` (returns a new JSON-serializable state, never mutates), `summarize(state)`. `simulate` = `summarize(advance(initState(...)))`.
 - `runpet-sync.js`: checkpoint logic with injected network and storage (testable in Node). `sync({today, birth, fetchRange, store, budget, gymKeys})`.
@@ -76,7 +77,7 @@ Activity format: `{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}`. Pet state
 2. Forms 1-3 look too similar; maybe more forms.
 3. ~~Scriptable adapter~~ DONE (`runpet-widget.js`, layouts A/B, small/medium/large). To test on a real iPhone: pay attention to widget run time, gym `typeKey` (`GYM_KEYS`) and the look of the large size.
 4. ~~Parameter for species/layout/palette/birth and i18n es/en~~ DONE (palettes: arcade, paper). Pending: km/miles option, more palettes.
-5. README with the evolution flow diagram and the rules above.
+5. ~~README with the evolution flow diagram and the rules~~ DONE (`widgets/runpet/README.md`). Keep it updated; new ideas go in its backlog.
 6. Hall of fame screen; the other two species.
 7. Decide: during a long break a reborn pet dies again every ~8 days (42 deaths in a 150-day break in test-incremental), which would flood the hall of fame. Options: stay dead until the next activity, or cap rebirths.
 8. Tune thresholds and difficulty (`CFG`) with real Garmin data.
