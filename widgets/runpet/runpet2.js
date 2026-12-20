@@ -1627,8 +1627,8 @@ const BASE = "https://personal.connectapi.garmin.com";
 const LANG = Device.language();
 
 const TXT = {
-  en: { keyTitle: "Garmin key", keyMsg: "Paste your Personal API Key (it is stored in the iPhone Keychain).", save: "Save", cancel: "Cancel" },
-  es: { keyTitle: "Clave de Garmin", keyMsg: "Pega tu Personal API Key (se guarda en el llavero del iPhone).", save: "Guardar", cancel: "Cancelar" }
+  en: { keyTitle: "Garmin key", keyMsg: "Paste your Personal API Key (it is stored in the iPhone Keychain).", save: "Save", cancel: "Cancel", keyRejected: "Garmin rejected the key (wrong or expired). It was removed: run the script again to enter a new one." },
+  es: { keyTitle: "Clave de Garmin", keyMsg: "Pega tu Personal API Key (se guarda en el llavero del iPhone).", save: "Guardar", cancel: "Cancelar", keyRejected: "Garmin rechazo la clave (incorrecta o caducada). Se ha borrado: ejecuta el script otra vez para poner una nueva." }
 };
 const T = TXT[String(LANG).toLowerCase().startsWith("es") ? "es" : "en"];
 
@@ -1777,6 +1777,12 @@ try {
 } catch (e) {
   failure = String(e && e.message ? e.message : e);
   console.error(failure);
+  // Garmin rejected the key (wrong or expired): forget it so running the script inside Scriptable asks for a new one
+  if (!config.runsInWidget && (e.status === 401 || e.status === 403) && /token/.test(failure)) {
+    if (Keychain.contains(KEY_NAME)) Keychain.remove(KEY_NAME);
+    if (Keychain.contains(TOKEN_CACHE)) Keychain.remove(TOKEN_CACHE);
+    failure = T.keyRejected;
+  }
 }
 if (config.runsInWidget) {
   if (!data) Script.setWidget(errorWidget(failure));

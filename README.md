@@ -17,6 +17,8 @@ Widgets deportivos para iPhone con estilo propio, hechos con [Scriptable](https:
 3. Pulsa ▶ y, la primera vez, pega tu clave de Garmin cuando la pida (se guarda en el llavero del iPhone).
 4. En la pantalla de inicio: mantén pulsado → **+** → **Scriptable** → elige tamaño → **Editar widget** → Script y Parameter.
 
+**Mascota RunPet:** guía completa en [`widgets/runpet/INSTALL.md`](widgets/runpet/INSTALL.md) (instalador de un paso para Scriptable).
+
 ## Configuración del widget km semanales
 
 Parameter: `estilo,atleta,pose`

@@ -1,0 +1,77 @@
+# Instalar RunPet en tu iPhone
+
+RunPet es una mascota que evoluciona con tus deportes de Garmin. Se instala en **5 minutos**, sin servidor y sin cuenta de desarrollador de Apple.
+
+> Estado: el instalador y el widget se han probado con simuladores y en el ordenador con datos reales. **Falta probarlos en un iPhone real**; si algo falla, abre un issue con el mensaje que veas (sin tu clave).
+
+## Lo que necesitas
+1. Un **iPhone** (Scriptable no existe en Android).
+2. La app gratuita **[Scriptable](https://apps.apple.com/app/scriptable/id1405459188)**.
+3. Tu **clave personal de Garmin** (Personal API Key):
+   - Entra en <https://connect.garmin.com/app/settings/personalApiToken> y genera una clave con la caducidad que prefieras.
+   - Es solo para tus propios datos. **No la compartas ni la pegues en chats, issues o el código.**
+
+## Paso 1. Instalar el widget (recomendado: con el instalador)
+El instalador es un script pequeño que descarga el widget desde este repositorio y lo guarda en Scriptable con el nombre `RunPet`.
+
+1. En el iPhone abre este enlace en Safari:
+   <https://raw.githubusercontent.com/MarcoGomezGutierrez/sportwidgets/main/widgets/runpet/install-runpet.js>
+2. Mantén pulsado el texto → **Seleccionar todo** → **Copiar**.
+3. Abre **Scriptable** → **+** (arriba a la derecha) → pega el texto → ponle de nombre `Instalar RunPet`.
+4. Pulsa **▶**. Verás "Instalado" y un botón **Abrir RunPet ahora**.
+
+El instalador solo guarda el fichero: no ejecuta lo descargado y no toca tu clave ni tu mascota. Puedes leerlo entero antes de ejecutarlo (son unas 50 líneas).
+
+### Alternativa manual (sin instalador)
+- **Desde el iPhone:** abre <https://raw.githubusercontent.com/MarcoGomezGutierrez/sportwidgets/main/widgets/runpet/runpet2.js>, selecciona todo, copia, y pégalo en un script nuevo de Scriptable llamado `RunPet`. Son unos 117 KB: tarda un poco en pegar.
+- **Desde el ordenador:** copia `runpet2.js` a la carpeta `Scriptable` de iCloud Drive y renómbralo `RunPet.js`.
+
+## Paso 2. Primera ejecución: la clave y el historial
+1. En Scriptable abre `RunPet` y pulsa **▶**.
+2. Te pedirá la clave de Garmin: pégala. Se guarda en el **llavero del iPhone** (Keychain), no en ningún fichero.
+3. Ejecutarlo dentro de la app no tiene límite de tiempo, así que es el mejor momento para cargar tu historial (ver `birth` más abajo).
+
+Si ves `CARGANDO` (o `LOADING`) no es un error: el historial se carga por tandas y Garmin no publica sus límites, así que RunPet pide pocos datos cada vez y se pausa una hora si Garmin responde "demasiadas peticiones". Vuelve a pulsar **▶** más tarde y continúa donde lo dejó.
+
+## Paso 3. Añadir el widget a la pantalla de inicio
+1. Mantén pulsado un hueco de la pantalla de inicio → **+** → **Scriptable**.
+2. Elige el tamaño (pequeño, mediano o grande) → **Añadir widget**.
+3. Mantenlo pulsado → **Editar widget** y rellena:
+   - **Script:** `RunPet`
+   - **When Interacting:** `Run Script`
+   - **Parameter:** por ejemplo `b,arcade` (ver la tabla)
+
+### Parameter: `diseño,paleta,nacimiento`
+| Campo | Valores | Por defecto |
+|---|---|---|
+| diseño | `a` (la mascota protagonista) o `b` (mascota + gráfico de la semana, mediano y grande) | `a` |
+| paleta | `arcade`, `paper` (papel), `retro` (Game Boy) | `arcade` |
+| nacimiento | `AAAA-MM-DD` o `first` | el día que lo instalas |
+
+- Sin `nacimiento`, la mascota **nace el día que la creas** y no mira tu historial antiguo.
+- Con una fecha, nace ese día y se carga tu historial desde entonces. Con `first`, nace el día de tu primera actividad de Garmin.
+- El tamaño pequeño siempre usa el diseño `a`.
+- Ejemplos: `b,retro` · `a,paper,2026-01-01` · `b,arcade,first`.
+
+El idioma (español o inglés) sale del idioma del iPhone.
+
+## Actualizar
+Ejecuta otra vez `Instalar RunPet`. Verás "Actualizado". Tu clave y tu mascota se conservan.
+
+## Problemas frecuentes
+| Qué ves | Qué pasa | Qué hacer |
+|---|---|---|
+| `CARGANDO` | El historial se está cargando por tandas | Abre `RunPet` y pulsa ▶ varias veces; o espera, el widget sigue solo |
+| `SIN RED` | No hay conexión; se dibuja el último resultado | Se arregla solo al volver la conexión |
+| "Garmin rechazo la clave" | La clave es incorrecta o caducó | Se borra sola. Genera otra en Garmin Connect, abre `RunPet` en Scriptable, pulsa ▶ y pega la nueva (el widget solo no puede pedirla) |
+| Mensaje de pausa de una hora | Garmin respondió 429 (demasiadas peticiones) | Espera; RunPet no reintenta a propósito |
+| El widget sale en blanco | iOS tarda en refrescar los widgets | Espera unos minutos, o ejecuta el script dentro de Scriptable |
+| La mascota murió | Pasó demasiado tiempo sin actividad | Es parte del juego: vuelve a entrenar 3 días en una semana y nace un heredero |
+
+## Privacidad
+- La clave vive en el llavero del iPhone; el token de 24 h también.
+- El progreso de la mascota se guarda en un fichero pequeño (`runpet2-checkpoint.json`) en la carpeta de Scriptable. Para empezar de cero, bórralo desde la app **Archivos**.
+- Los datos solo van de tu iPhone a Garmin. No hay ningún servidor intermedio.
+
+## Desinstalar
+Borra el script `RunPet` en Scriptable y el fichero `runpet2-checkpoint.json` en Archivos. Para quitar la clave, elimina la app Scriptable o revócala en Garmin Connect.
