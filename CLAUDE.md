@@ -30,7 +30,7 @@ Sports widgets for iPhone built with **Scriptable** (JavaScript) and Garmin data
 ```
 widgets/weekly-km/   weekly km widget (done and tested on iPhone)
 widgets/runpet/      evolving pet (in development)
-tools/               garmin-token-test.js, build-runpet.js
+tools/               garmin-token-test.js, build-runpet.js, garmin-probe.js, garmin-calibrate.js
 ```
 
 ## runpet: the evolving pet (in development)
@@ -47,6 +47,8 @@ Files in `widgets/runpet/`:
 - `garmin-fetch.js`: downloads your activities to `activities.json` (key typed hidden or from `GARMIN_API_KEY`).
 - `runpet-preview.js`: simulates the pet and draws `preview.svg` (medium A, medium B, small). `--demo` uses made-up data.
 - `test-engine.js`, `calibrate.js`: tests and difficulty table with made-up data.
+- `DESIGN-v2.md`: **proposal (not decided, not implemented)** for v2: procedural creatures from a per-user seed, all Garmin sports feeding ~6 stats, evolution tree, glory at level 50 vs death, hall of fame script, sleep/health as cosmetic data. Read it before working on v2; the open decisions are in its section 12.
+- `proto/`: working prototype of the procedural creature renderer (parts with z-order, no stray pixels, faces per state). Not part of `runpet.js` yet. `node proto/test-proto.js` checks determinism and no stray pixels on 1500 random creatures.
 
 Activity format: `{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}`. Pet state: `{level, form, xp, xpToNext, tiers:{speed,endurance,strength}, health, idleDays, streak, mood, ...}`; moods: `happy|worried|sick|critical|recovering|dead`.
 
@@ -73,6 +75,7 @@ Activity format: `{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}`. Pet state
 - `pauses` are not stored in the checkpoint; if they become a Parameter, a change must trigger a rebuild.
 
 ### Pending
+0. **v2 concept** (see `DESIGN-v2.md`). Verified with the Garmin probe: all sports (156 types + `parentTypeId`), intensity fields, sleep with stages and Garmin scores, Body Battery, HRV, stress, resting HR. Decided: seed id = `ownerId`; 6 stats; mutation = pet sick days only; bad sleep as rated by Garmin = `sleepy` state; glory = level 50 only, shown that day, heir born at the day change (25% stats after glory, 10% after death); points proportional to effort for every activity; active day = threshold on the day total effort + short-peak exception; personal soft cap (52-week baseline) with compressed volume, constancy and progress bonuses; sport variants shape evolution. Open: calibration numbers, sleepy rule fields (decision 14 of the design).
 1. Draw the states: worried, sick, critical, dead (ghost/tombstone) and an evolution effect.
 2. Forms 1-3 look too similar; maybe more forms.
 3. ~~Scriptable adapter~~ DONE (`runpet-widget.js`, layouts A/B, small/medium/large). To test on a real iPhone: pay attention to widget run time, gym `typeKey` (`GYM_KEYS`) and the look of the large size.

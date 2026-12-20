@@ -158,6 +158,9 @@ To start over, delete `runpet-checkpoint.json` from the Scriptable folder (Files
 | `test-engine.js`, `test-incremental.js`, `test-sync.js` | Tests |
 | `calibrate.js` | Difficulty table (months to level 50) |
 | `beast-v5-forms.png` | Design reference of the forms |
+| `DESIGN-v2.md` | **Proposal** for v2: procedural creatures from a seed, every sport, glory and hall of fame |
+| `proto/` | Prototype of the procedural creature generator (`node proto/test-proto.js`, `node proto/proto-sheet.js`) |
+| `../../tools/garmin-probe.js` | Checks which Garmin data (user id, sleep, sports) your account gives; prints no personal values |
 | `../../tools/build-runpet.js` | Builds `runpet.js` from the modules above |
 
 After changing any module, rebuild and commit `runpet.js` together with the sources:
@@ -217,4 +220,7 @@ Add new ideas to the backlog below; move them up when they are decided.
 - [ ] Test on the iPhone: run time of the widget, the large size, history loading with an old `birth` date.
 
 ### Idea backlog (not decided)
+- **v2: procedural creatures for every sport** (unique seed per person, stats from all Garmin sports, evolution tree,
+  glory at level 50 versus death, hall of fame script, sleep and health data as cosmetic effects). Full proposal, feasibility
+  and open decisions in [DESIGN-v2.md](DESIGN-v2.md). The renderer prototype already works (`proto/`).
 -
