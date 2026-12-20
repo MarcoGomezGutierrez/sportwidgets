@@ -15,7 +15,7 @@ const mk = over => ({ pet: Object.assign({}, base, over), week, weekTotal: 45, b
 const SIZES = { small: [158, 158], medium: [338, 158], large: [338, 354] };
 const MOODS = ['happy', 'worried', 'sick', 'critical', 'recovering', 'dead', 'sleepy', 'glory'];
 let drawn = 0, bad = 0;
-for (const kind of Object.keys(SIZES)) for (const layout of ['a', 'b']) for (const palette of ['arcade', 'paper']) for (const lang of ['en', 'es']) for (const mood of MOODS) {
+for (const kind of Object.keys(SIZES)) for (const layout of ['a', 'b']) for (const palette of ['arcade', 'paper', 'retro']) for (const lang of ['en', 'es']) for (const mood of MOODS) {
   if (kind !== 'medium' && layout === 'b') continue;
   const img = UI.render(kind, { layout, palette }, mk({ mood, health: mood === 'critical' ? 20 : mood === 'sick' ? 50 : 100, glory: mood === 'glory' }), lang);
   drawn++;

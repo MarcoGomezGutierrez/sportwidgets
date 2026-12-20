@@ -4,7 +4,7 @@
 //
 // Widget Parameter (optional): "layout,palette,birth"
 //   layout:  a (pet is the protagonist) | b (pet + weekly bars)       (small is always a)
-//   palette: arcade | paper
+//   palette: arcade | paper | retro
 //   birth:   YYYY-MM-DD, or "first". By default the pet is born the day it is created. With a date the pet is born then and
 //            your history since that day is loaded. With "first" it is born on the day of your first Garmin activity.
 //   Examples: a,arcade   |   b,paper,2026-01-01   |   a,arcade,first
