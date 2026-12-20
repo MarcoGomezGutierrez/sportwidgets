@@ -36,10 +36,11 @@ function analyze(acts, maxHr, endDate) {
   const out = [];
   const byKey = {};
   acts.forEach(a => (byKey[a.key] = byKey[a.key] || []).push(a));
-  out.push('Per sport (count | minutes p10/p50/p90 | training load p10/p50/p90):');
+  out.push('Per sport (count | minutes p10/p50/p90 | training load p10/p50/p90 | average HR p10/p50/p90 | max HR p95):');
   Object.entries(byKey).sort((a, b) => b[1].length - a[1].length).forEach(([k, l]) => {
     const m = l.map(a => a.minutes), t = l.filter(a => a.load != null).map(a => a.load);
-    out.push('  ' + k.padEnd(22) + String(l.length).padEnd(5) + '| ' + [10, 50, 90].map(p => pct(m, p)).join('/') + ' | ' + [10, 50, 90].map(p => pct(t, p)).join('/'));
+    const hr = l.filter(a => typeof a.avgHR === 'number').map(a => a.avgHR), mx = l.filter(a => typeof a.maxHR === 'number').map(a => a.maxHR);
+    out.push('  ' + k.padEnd(22) + String(l.length).padEnd(5) + '| ' + [10, 50, 90].map(p => pct(m, p)).join('/') + ' | ' + [10, 50, 90].map(p => pct(t, p)).join('/') + ' | ' + [10, 50, 90].map(p => pct(hr, p)).join('/') + ' | ' + pct(mx, 95));
   });
 
   const days = {};
@@ -77,6 +78,7 @@ async function main() {
   let maxHr = 0;
   const zones = await get('/biometric-service/heartRateZones/v2');
   if (Array.isArray(zones)) maxHr = Math.max(0, ...zones.map(z => z.maxHeartRateUsed || 0));
+  const zoneLines = (Array.isArray(zones) ? zones : []).map(z => '  zones for sport ' + String(z.sport) + ': resting ' + z.restingHeartRateUsed + ', max ' + z.maxHeartRateUsed + ', lactate threshold ' + z.lactateThresholdHeartRateUsed + ', zone 2 floor ' + z.zone2Floor);
 
   const acts = [];
   const start = addDays(today, -WEEKS * 7);
@@ -90,6 +92,7 @@ async function main() {
     await new Promise(r => setTimeout(r, 200));
   }
   console.log('Activities read: ' + acts.length + ' | max heart rate known: ' + (maxHr ? 'yes' : 'no') + '\n');
+  if (zoneLines.length) console.log('Heart rate zones Garmin keeps per sport:\n' + zoneLines.join('\n') + '\n');
   console.log(analyze(acts, maxHr, today));
   console.log('\nDone. Nothing was saved. Paste this output in the chat (aggregated numbers only).');
 }
