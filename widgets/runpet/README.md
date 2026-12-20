@@ -104,6 +104,10 @@ Health is a 0-100 bar, separate from XP.
 - The **streak** survives one idle day; it restarts after two.
 - On death a **new pet is born** the next day and inherits 10% of the XP (`CFG.inheritFraction`).
 
+**v2 rules (runpet2.js, supersede the numbers above):** an active day restores **40 to 60** health depending on its effort (a short walk 40, a solid session 60);
+death comes after **10 idle days** at level 1 (14 at level 50). One decent session a week keeps the pet alive; one walk a week slowly loses health and lasts about 5 weeks.
+After a death the pet stays dead until you are active on **3 days within a week**; then the heir is born (10% of the stats and XP). Missing a few weeks (an injury, a pandemic) costs a life, and that is part of the hall of fame.
+
 ## Evolution flow
 ```mermaid
 flowchart TD
@@ -224,3 +228,16 @@ Add new ideas to the backlog below; move them up when they are decided.
   glory at level 50 versus death, hall of fame script, sleep and health data as cosmetic effects). Full proposal, feasibility
   and open decisions in [DESIGN-v2.md](DESIGN-v2.md). The renderer prototype already works (`proto/`).
 -
+
+## v2 (in test)
+A second widget, `runpet2.js`, uses procedural creatures, every Garmin sport, sleep, personal XP caps, glory at level 50 and a hall of fame. It runs side by side with v1 (its own checkpoint). Design: [DESIGN-v2.md](DESIGN-v2.md).
+
+Try it on the computer (PowerShell, from `widgets/runpet`):
+```powershell
+node runpet-run.js --demo --birth=first          # made-up data, no key needed
+$k = Read-Host "Garmin key" -AsSecureString
+$env:GARMIN_API_KEY = [System.Net.NetworkCredential]::new("", $k).Password
+node runpet-run.js --birth=first                 # your real history since your first activity
+Remove-Item Env:GARMIN_API_KEY
+```
+It writes `preview2-*.svg` and `hall-of-fame.html`. Build the iPhone file with `node tools/build-runpet.js --v2`.

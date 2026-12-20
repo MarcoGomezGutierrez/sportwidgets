@@ -1,6 +1,6 @@
-// PROTOTYPE: procedural creature generator (retro arcade, 32x32 grid, rectangles only).
-// Not part of runpet.js yet. It answers one question: can unique creatures be built from a seed + stats,
-// drawn as z-ordered body parts, with no stray pixels, and with a face for every state?
+// Procedural creature generator (retro arcade, 32x32 grid, rectangles only). Used by runpet2.js; also tested in proto/.
+// It answers: can unique creatures be built from a seed + stats, drawn as z-ordered body parts, with no stray pixels,
+// and with a face for every state?
 //
 //   makeCreature(seed, stats, opts) -> {grid, palette, info}
 //     seed:  any string (the future "pet seed")

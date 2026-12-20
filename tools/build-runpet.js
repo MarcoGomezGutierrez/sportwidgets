@@ -4,12 +4,17 @@
 const fs = require('fs');
 const path = require('path');
 const dir = path.join(__dirname, '..', 'widgets', 'runpet');
-const modules = ['runpet-engine', 'beast-generator', 'runpet-sync'];
-const adapter = 'runpet-widget';
+const v2 = process.argv.includes('--v2'); // node tools/build-runpet.js --v2 builds runpet2.js (procedural creatures, every sport)
+const modules = v2
+  ? ['runpet-effort', 'runpet-engine', 'runpet-engine2', 'creature-gen', 'runpet-creature', 'runpet-limiter', 'runpet-sync', 'runpet-sync2', 'runpet-ui']
+  : ['runpet-engine', 'beast-generator', 'runpet-sync'];
+const adapter = v2 ? 'runpet2-widget' : 'runpet-widget';
+const outName = v2 ? 'runpet2.js' : 'runpet.js';
 
-let out = '// Runpet: evolving running pet widget for Scriptable (iPhone). Garmin compatible.\n'
-  + '// GENERATED FILE: do not edit. Edit the files in widgets/runpet/ and run: node tools/build-runpet.js\n'
-  + '// Parameter (optional): "species,layout,palette,birth"  e.g. beast,a,arcade  or  beast,b,paper,2026-01-01\n'
+let out = '// Runpet' + (v2 ? ' v2: evolving pet' : ': evolving running pet') + ' widget for Scriptable (iPhone). Garmin compatible.\n'
+  + '// GENERATED FILE: do not edit. Edit the files in widgets/runpet/ and run: node tools/build-runpet.js' + (v2 ? ' --v2' : '') + '\n'
+  + (v2 ? '// Parameter (optional): "layout,palette,birth"  e.g. a,arcade  or  b,paper,2026-01-01  or  a,arcade,first\n'
+        : '// Parameter (optional): "species,layout,palette,birth"  e.g. beast,a,arcade  or  beast,b,paper,2026-01-01\n')
   + 'const __modules = {};\n'
   + 'function __define(name, factory) {\n'
   + '  const module = { exports: {} };\n'
@@ -22,5 +27,5 @@ for (const m of modules) {
   out += '// ===== ' + m + '.js =====\n__define("' + m + '", function (module, require) {\n' + src + '\n});\n\n';
 }
 out += '// ===== ' + adapter + '.js =====\n' + fs.readFileSync(path.join(dir, adapter + '.js'), 'utf8').replace(/\r\n/g, '\n');
-fs.writeFileSync(path.join(dir, 'runpet.js'), out);
-console.log('Written widgets/runpet/runpet.js (' + Math.round(out.length / 1024) + ' KB)');
+fs.writeFileSync(path.join(dir, outName), out);
+console.log('Written widgets/runpet/' + outName + ' (' + Math.round(out.length / 1024) + ' KB)');

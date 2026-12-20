@@ -2,7 +2,7 @@
 // Usage: node proto/proto-sheet.js [outputFolder]      (open the html in a browser)
 const fs = require('fs');
 const path = require('path');
-const { makeCreature, toSvg, birthGenome } = require('./creature-proto.js');
+const { makeCreature, toSvg, birthGenome } = require('../creature-gen.js');
 const out = process.argv[2] || __dirname;
 const cell = (seed, stats, o, label, sc) => { const c = makeCreature(seed, stats, o); return `<figure><div class="art">${toSvg(c, sc || 4)}</div><figcaption>${label}<br><small>${c.info.plan} · ${c.info.eyes} eyes · ${c.info.ears}</small></figcaption></figure>` };
 const section = (title, note, items) => `<h2>${title}</h2><p>${note}</p><div class="row">${items.join('')}</div>`;

@@ -4,7 +4,7 @@
 //  - nothing is cut by the border of the grid
 //  - different seeds give different creatures
 const assert = require('assert');
-const { makeCreature, W, H } = require('./creature-proto.js');
+const { makeCreature, W, H } = require('../creature-gen.js');
 
 const STATES = ['happy', 'worried', 'sick', 'critical', 'sleepy', 'dead', 'glory'];
 const DECO = new Set(['H', 'c', 'C', 'S', 'Z', 'Y', 'z']); // halo, sparkles, drops, slime and Zs are allowed to float

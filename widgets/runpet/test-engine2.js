@@ -80,6 +80,36 @@ const bread = []; for (let i = 0; i <= 14; i++) bread.push({ date: addDays(START
 const b = sim(bread, { today: addDays(START, 14) });
 ok('only buying bread with the watch does not keep the pet alive (it dies in about a week)', b.activeDays === 0 && b.graveyard.some(g => g.kind === 'death'), 'deaths ' + b.graveyard.length);
 
+// a long break: ONE death, the pet stays dead through the break and the heir is born on the first active day
+{
+  const B = []; for (let i = 0; i <= 20; i++) B.push(run(addDays(START, i), 8));
+  const back = addDays(START, 120); for (let i = 0; i < 10; i++) B.push(run(addDays(back, i), 8));
+  const during = sim(B, { today: addDays(START, 100) }), after = sim(B, { today: addDays(back, 2) }), one = sim(B, { today: back }), two = sim(B, { today: addDays(back, 1) });
+  ok('one or two active days after a death are not enough to be reborn (progress is shown)', one.dead && two.dead && two.reviveCount === 2 && one.reviveCount === 1 && two.reviveNeeded === 3);
+  ok('during a 100-day break there is exactly one death and the pet stays dead', during.graveyard.length === 1 && during.mood === 'dead' && during.dead, 'deaths ' + during.graveyard.length);
+  ok('the heir is born on the 3rd active day within a week', !after.dead && after.generation === 2 && after.born === addDays(back, 2), 'born ' + after.born);
+  // scattered activity (3 days spread over more than a week) does not revive
+  const S2 = B.filter(a => a.date <= addDays(START, 20)); [0, 8, 16].forEach(i => S2.push(run(addDays(back, i), 8)));
+  ok('three active days spread over 16 days do not revive the pet', sim(S2, { today: addDays(back, 16) }).dead);
+}
+
+// ---- health: how long a pet lasts ----
+{
+  const dies = acts => { const r = sim(acts, { today: addDays(START, 200) }); return r.graveyard.length ? r.graveyard[0].days : null };
+  const one = [run(START, 8)];
+  const days = dies(one);
+  ok('with no activity after a run, a level 1 pet dies after about 10 days', days >= 10 && days <= 12, days + ' days');
+  // one decent session a week: survives for months. One short walk a week: slowly loses health but lasts at least 4 weeks.
+  const weekly = (mk, n) => { const A = []; for (let w = 0; w < n; w++) A.push(mk(addDays(START, w * 7))); return A };
+  const decent = sim(weekly(d => run(d, 8), 20), { today: addDays(START, 20 * 7 - 1) });
+  ok('one 8 km run a week keeps the pet alive for 20 weeks', decent.graveyard.length === 0 && !decent.dead, 'health ' + decent.health + ' deaths ' + decent.graveyard.length);
+  const walks = sim(weekly(d => ({ date: d, typeKey: 'walking', minutes: 45, km: 4, avgHR: 110 }), 12), { today: addDays(START, 12 * 7 - 1) });
+  const firstDeath = walks.graveyard.length ? walks.graveyard[0].days : 999;
+  ok('one walk a week: slow decline but it lasts at least 4 weeks', firstDeath >= 28, 'first death after ' + firstDeath + ' days');
+  ok('health gain grows with the effort of the day (walk < long run), within 40..60', E.healthGainOf(20, E.CFG) === 40 && E.healthGainOf(200, E.CFG) === 60 && E.healthGainOf(50, E.CFG) > 40 && E.healthGainOf(50, E.CFG) < 60);
+  ok('higher level lasts longer without activity (10 days at level 1, 14 at level 50)', E.deathDays(1) === 10 && E.deathDays(50) === 14);
+}
+
 const dive = sim([{ date: START, typeKey: 'apnea_diving', minutes: 50, avgHR: 62 }], { today: START });
 ok('apnea feeds mind and aqua', dive.stats.mind > 0 && dive.stats.aqua > 0 && dive.activeDays === 1);
 
@@ -90,6 +120,15 @@ ok('three sports in one day all add points', mixed.stats.aqua > 0 && mixed.stats
 const proWeek = []; for (let i = 0; i < 7; i++) proWeek.push(run(addDays(START, i), 24));
 const noPrior = sim(proWeek, { today: addDays(START, 6) }), prior = sim(proWeek, { today: addDays(START, 6), prior: Array(52).fill(1700) });
 ok('known previous weeks (prior) avoid throttling a pro in the first week', prior.xp > noPrior.xp, prior.xp + ' vs ' + noPrior.xp);
+
+// XP per day is smooth inside a week: Monday does not pay much more than Saturday
+{
+  const MON = '2026-02-02', wk = []; for (let i = 0; i < 6; i++) wk.push(run(addDays(MON, i), 10));
+  const hist = Array(26).fill(1100), prior = hist;
+  const xpAt = day => E.simulate(wk, { birth: MON, today: addDays(MON, day), prior, profile: prof }).xp;
+  const mon = xpAt(0), sat = xpAt(5) - xpAt(4);
+  ok('first and last run of the week pay about the same XP (within 30%)', Math.abs(mon - sat) / mon < 0.3, 'Monday ' + mon.toFixed(1) + ' vs Saturday ' + sat.toFixed(1));
+}
 
 // ---- calibration table: months to level 50 with a constant weekly volume (v1: 30 km 36, 50 km 21, 70 km 18, 100 km 14, 160 km 12) ----
 console.log('\nMonths to level 50 (6 runs a week):');
