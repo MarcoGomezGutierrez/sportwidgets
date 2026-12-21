@@ -1627,8 +1627,10 @@ const BASE = "https://personal.connectapi.garmin.com";
 const LANG = Device.language();
 
 const TXT = {
-  en: { keyTitle: "Garmin key", keyMsg: "Paste your Personal API Key (it is stored in the iPhone Keychain).", save: "Save", cancel: "Cancel", keyRejected: "Garmin rejected the key (wrong or expired). It was removed: run the script again to enter a new one." },
-  es: { keyTitle: "Clave de Garmin", keyMsg: "Pega tu Personal API Key (se guarda en el llavero del iPhone).", save: "Guardar", cancel: "Cancelar", keyRejected: "Garmin rechazo la clave (incorrecta o caducada). Se ha borrado: ejecuta el script otra vez para poner una nueva." }
+  en: { keyTitle: "Garmin key", keyMsg: "Paste your Personal API Key (it is stored in the iPhone Keychain).", save: "Save", cancel: "Cancel", keyRejected: "Garmin rejected the key (wrong or expired). It was removed: run the script again to enter a new one.",
+          birthTitle: "Load your history?", birthMsg: "RunPet can read your whole Garmin history so the pet starts where your training really is. Otherwise a new pet is born today at level 1.", birthYes: "Load my history (recommended)", birthNo: "Start today" },
+  es: { keyTitle: "Clave de Garmin", keyMsg: "Pega tu Personal API Key (se guarda en el llavero del iPhone).", save: "Guardar", cancel: "Cancelar", keyRejected: "Garmin rechazo la clave (incorrecta o caducada). Se ha borrado: ejecuta el script otra vez para poner una nueva.",
+          birthTitle: "Cargar tu historial?", birthMsg: "RunPet puede leer todo tu historial de Garmin para que la mascota empiece donde esta tu entrenamiento de verdad. Si no, nace una nueva hoy en el nivel 1.", birthYes: "Cargar mi historial (recomendado)", birthNo: "Empezar hoy" }
 };
 const T = TXT[String(LANG).toLowerCase().startsWith("es") ? "es" : "en"];
 
@@ -1650,6 +1652,11 @@ const CHECKPOINT_PATH = fm.joinPath(fm.documentsDirectory(), "runpet2-checkpoint
 const store = {
   load() { try { return fm.fileExists(CHECKPOINT_PATH) ? JSON.parse(fm.readString(CHECKPOINT_PATH)) : null; } catch (e) { return null; } },
   save(o) { fm.writeString(CHECKPOINT_PATH, JSON.stringify(o)); }
+};
+const SETTINGS_PATH = fm.joinPath(fm.documentsDirectory(), "runpet2-settings.json");
+const settings = {
+  load() { try { return fm.fileExists(SETTINGS_PATH) ? JSON.parse(fm.readString(SETTINGS_PATH)) : {}; } catch (e) { return {}; } },
+  save(o) { fm.writeString(SETTINGS_PATH, JSON.stringify(o)); }
 };
 const REQUEST_LOG_PATH = fm.joinPath(fm.documentsDirectory(), "runpet2-requests.json");
 const limiter = limiterLib.createLimiter({
@@ -1763,6 +1770,22 @@ let data = null, failure = null;
 try {
   const key = await getKey();
   if (!key) throw new Error("No Garmin key. Run this script once inside Scriptable to save it.");
+  // Running inside Scriptable there is no widget Parameter, so ask ONCE (when the pet is new) whether to load the Garmin history.
+  if (!config.runsInWidget && !cfg.birth) {
+    const st = settings.load();
+    const cp = store.load();
+    const young = !cp || !cp.birth || cp.birth >= ymd(new Date(Date.now() - 30 * 86400000));
+    if (!st.birthAsked && young) {
+      const a = new Alert();
+      a.title = T.birthTitle;
+      a.message = T.birthMsg;
+      a.addAction(T.birthYes);
+      a.addCancelAction(T.birthNo);
+      if ((await a.presentAlert()) === 0) cfg.birth = "first";
+      st.birthAsked = true;
+      settings.save(st);
+    }
+  }
   const get = makeGet(key);
   data = await syncLib.sync({
     today: ymd(new Date()),

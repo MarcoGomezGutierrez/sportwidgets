@@ -29,7 +29,8 @@ El instalador solo guarda el fichero: no ejecuta lo descargado y no toca tu clav
 ## Paso 2. Primera ejecución: la clave y el historial
 1. En Scriptable abre `RunPet` y pulsa **▶**.
 2. Te pedirá la clave de Garmin: pégala. Se guarda en el **llavero del iPhone** (Keychain), no en ningún fichero.
-3. Ejecutarlo dentro de la app no tiene límite de tiempo, así que es el mejor momento para cargar tu historial (ver `birth` más abajo).
+3. Después te preguntará **una sola vez** si quieres **cargar todo tu historial de Garmin** (recomendado: la mascota empieza donde está tu entrenamiento de verdad y se sincroniza con tus datos) o empezar hoy desde el nivel 1.
+4. Ejecutarlo dentro de la app no tiene límite de tiempo, así que es el mejor momento para cargar el historial.
 
 Si ves `CARGANDO` (o `LOADING`) no es un error: el historial se carga por tandas y Garmin no publica sus límites, así que RunPet pide pocos datos cada vez y se pausa una hora si Garmin responde "demasiadas peticiones". Vuelve a pulsar **▶** más tarde y continúa donde lo dejó.
 
@@ -66,6 +67,7 @@ Ejecuta otra vez `Instalar RunPet`. Verás "Actualizado". Tu clave y tu mascota 
 | "Garmin rechazo la clave" | La clave es incorrecta o caducó | Se borra sola. Genera otra en Garmin Connect, abre `RunPet` en Scriptable, pulsa ▶ y pega la nueva (el widget solo no puede pedirla) |
 | Mensaje de pausa de una hora | Garmin respondió 429 (demasiadas peticiones) | Espera; RunPet no reintenta a propósito |
 | El widget sale en blanco | iOS tarda en refrescar los widgets | Espera unos minutos, o ejecuta el script dentro de Scriptable |
+| La mascota empezó en el nivel 1 | Elegiste "Empezar hoy" o la creaste antes de que existiera la pregunta | Pon `first` en el Parameter del widget (por ejemplo `b,retro,first`) y ejecuta `RunPet` en Scriptable: se reconstruye con todo tu historial |
 | La mascota murió | Pasó demasiado tiempo sin actividad | Es parte del juego: vuelve a entrenar 3 días en una semana y nace un heredero |
 
 ## Privacidad

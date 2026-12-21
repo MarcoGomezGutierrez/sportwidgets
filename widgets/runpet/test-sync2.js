@@ -224,6 +224,15 @@ const TODAY = '2026-06-01';
     ok('the whole history was played: generations and a hall of fame exist', r.pet.generation >= 1 && r.pet.creatures >= 1 && r.pet.km > 500, 'gen ' + r.pet.generation + ', km ' + r.pet.km);
     const A2 = api(); await S.sync({ today: TODAY, birth: 'first', fetchRange: A2.fetchRange, store: st });
     ok('next runs do not scan the years again', A2.calls.range.length <= 2, A2.calls.range.length + ' calls');
+    // a pet that was born today (no history chosen) is rebuilt from the Garmin history when birth=first is asked later
+    {
+      const st3 = memStore(), A4 = api();
+      const young = await S.sync({ today: TODAY, fetchRange: A4.fetchRange, fetchSleep: A4.fetchSleep, fetchZones: A4.fetchZones, store: st3, budget: Infinity });
+      const up = await S.sync({ today: TODAY, birth: 'first', fetchRange: A4.fetchRange, fetchSleep: A4.fetchSleep, fetchZones: A4.fetchZones, store: st3, budget: Infinity });
+      ok('a newborn pet becomes the full-history pet with birth=first', young.birth === TODAY && up.birth === '2025-06-02' && up.pet.level > young.pet.level, 'level ' + young.pet.level + ' -> ' + up.pet.level);
+      const kept = await S.sync({ today: TODAY, fetchRange: A4.fetchRange, store: st3 });
+      ok('afterwards a run without Parameter keeps that history', kept.birth === '2025-06-02' && kept.pet.level === up.pet.level);
+    }
     // the search for the first day survives a tiny request budget: every run advances, none starts again
     {
       const st2 = memStore(); let runs = 0, calls = 0, r2 = null, errors = 0;
