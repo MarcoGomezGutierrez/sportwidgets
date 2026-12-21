@@ -1,5 +1,6 @@
 // PROTOTYPE (not used by the widget yet): one 9x9 icon per Garmin compatible activity type, drawn from scratch for this project.
-// Each entry: [name, typeKey it stands for, grid]. Variants of one sport share the same figure and change one detail (the surface, the
+// Each entry: [name, typeKey it stands for, grid, extra?]. `extra` = optional rectangles [x, y, w, h] in icon pixels that may start at
+// half pixels (boxing glove: half a pixel above and below the arm). Half pixels are crisp only on some screens: test on a real iPhone. Variants of one sport share the same figure and change one detail (the surface, the
 // equipment). The 16 general icons of runpet-icons.js stay as they are: a catalog icon can fall back to its general icon.
 const R = ['....##...', '....##...', '..####...', '.#.##.#..', '...###...', '..##..#..', '.#....##.']; // runner, 7 rows
 const B = ['..##..##.', '...#..#..', '...####..', '.##.#.##.', '#..###..#', '#..#.#..#', '.##...##.']; // bike, 7 rows
@@ -68,12 +69,12 @@ const CATALOG = [
     ['HOCKEY', 'hockey', ['#........', '#........', '#........', '#........', '#........', '#........', '#######..', '......###', '.......##']]
   ]],
   ['NIEVE Y HIELO', [
-    ['ESQUI', 'resort_skiing_snowboarding', ['.#.....#.','.....##..','#....##.#','....###..','...##.#..','..##...#.','..#.#....','..#..#...','.###.###.']],
-    ['SNOWBOARD', 'snowboarding', ['.#.....#.','....##...','#...##..#','.#######.','....#....','....#....','...#.#...','..#...#..','.#######.']],
+    ['ESQUI', 'resort_skiing_snowboarding', ['.......##','..#..#.##','...##.#..','...#.##..','...##.##.','###..#...','...##....','.....##..','.......##']],
+    ['SNOWBOARD', 'snowboarding', ['...##...#','...##..#.','#######..','...###...','...###...','...#.#...','..#...#..','..#...#..','.........'], [[1, 8, 3, 1], [4, 7.5, 3, 1], [7, 7, 2, 1]]],
     ['PATINAJE', 'skating', ['..##.....', '..##.....', '..##.....', '..###....', '..#####..', '.#######.', '.#######.', '#########', '.#.....#.']]
   ]],
   ['COMBATE Y OTROS', [
-    ['BOXEO', 'boxing', ['.........','..##.....','..##.....','.#.######','.##....##','..#......','..#......','.#.#.....','#...#....']],
+    ['BOXEO', 'boxing', ['.........','..##.....','..##.....','.#.####..','.##......','..#......','..#......','.#.#.....','#...#....'], [[7, 2.5, 2, 2]]],
     ['ARTES MARCIALES', 'mixed_martial_arts', ['...##....', '...##....', '.#####...', '...#.....', '...#####.', '..#......', '..#......', '.#.......', '.........']],
     ['BAILE', 'dance', ['....####.', '....#..#.', '....#..#.', '....#....', '....#....', '..###....', '.####....', '..##.....', '.........']],
     ['OTROS', 'golf, rc_drone...', ['....#....', '....#....', '...###...', '#########', '.#######.', '..#####..', '..##.##..', '.##...##.', '.........']]
