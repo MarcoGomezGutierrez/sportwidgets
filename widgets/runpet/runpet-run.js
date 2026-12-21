@@ -2,7 +2,7 @@
 // the widget images and the hall of fame page. It uses the same sync, engine and drawing code as the iPhone widget.
 //
 // Usage:  node runpet-run.js [--birth=first|YYYY-MM-DD] [--lang=es|en] [--demo] [--reset] [--today=YYYY-MM-DD]
-//                            [--max-requests=40] [--max-hour=60] [--gap=1500] [--loop[=10]]
+//                            [--max-requests=0 (no limit)] [--max-hour=300] [--gap=1500] [--loop[=10]]
 //   --birth=first  the pet is born on the day of your first Garmin activity (found automatically). Default: today.
 //   --reset        deletes the checkpoint first (rebuilds everything)
 //
@@ -54,7 +54,7 @@ function askKey() {
 // ---- Garmin on the computer ----
 // One token per run (valid 24 h). Every request goes through the limiter; an HTTP error is reported as it is, never retried.
 async function realApi(key) {
-  const lim = createLimiter({ log: logStore, maxPerRun: Number(arg('max-requests')) || 40, maxPerHour: Number(arg('max-hour')) || 60, minGapMs: Number(arg('gap')) || 1500 });
+  const lim = createLimiter({ log: logStore, maxPerRun: Number(arg('max-requests')) || Infinity, maxPerHour: Number(arg('max-hour')) || 300, minGapMs: Number(arg('gap')) || 1500 });
   const httpError = (r, p) => { const e = new Error('HTTP ' + r.status + ' ' + p.split('?')[0]); e.status = r.status; e.retryAfter = Number(r.headers.get('retry-after')) || 0; return e };
   const token = lim.wrap(async () => {
     const tr = await fetch(BASE + '/personalapitoken-service/personal-api/personal-api-key/token', { method: 'POST', headers: { Authorization: 'ApiKey ' + key } });

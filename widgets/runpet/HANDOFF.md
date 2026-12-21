@@ -69,8 +69,8 @@ plus older `test-engine.js`, `test-sync.js`, `test-incremental.js`, `proto/test-
 - **Rate limits are not published** (terms say Garmin may limit, delay, reject, suspend and even revoke the key without notice).
   Observed: about 150 requests in a few minutes at roughly 8 per second gave HTTP 429. About 40 per minute for several minutes did not.
   A forum user reports the token endpoint answering `{"limit":100,"retryInSeconds":-1}` (a block); unconfirmed.
-- Our behavior (`runpet-limiter.js`, used by the computer runner and the widget): one request at a time with a gap (1.5 s computer, 0.8 s widget),
-  a budget per run (40 / 14) and per hour (60, shared by all runs through `runpet2-requests.json`), and after any 429 a pause of at least one hour
+- Our behavior (`runpet-limiter.js`, used by the computer runner and the widget): one request at a time with a 1.5 s gap (40 per minute, steady, same everywhere),
+  no budget per run in Scriptable or on the computer (the widget does at most 12 per run) and a safety cap of 300 per hour (shared by all runs through `runpet2-requests.json`), and after any 429 a pause of at least one hour
   with NO retries. The token is requested once per run (lazily) and cached 24 h on the iPhone.
 - Day to day (history loaded): 1 activity request per refresh, at most every 15 minutes (a cached answer in between; a new day always refreshes);
   sleep once on a new day and then every 6 hours, in the same refresh. The checkpoint keeps only the last 28 per-day rows, the last 14 days of

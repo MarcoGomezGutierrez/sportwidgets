@@ -1619,8 +1619,11 @@ const DEFAULTS = { layout: "a", palette: "arcade", birth: null };
 const WIDGET_CHUNK_BUDGET = 6;           // history chunks per widget refresh (each chunk is about 2 requests)
 // Garmin publishes no request limits, so requests are queued: a gap between them, a budget per run and per hour (shared by every
 // run) and, after an HTTP 429, a pause of at least one hour. A long history loads little by little over several runs.
-const MAX_PER_RUN = config.runsInWidget ? 14 : 40;
-const MAX_PER_HOUR = 60;
+// Steady pace: one request every 1.5 s = 40 per minute, never a burst (about 40 requests per minute for several minutes did not trigger
+// HTTP 429, 150 in a few minutes did). Inside Scriptable a run has no budget, so the whole history loads in one go (about a minute for
+// ten years). A widget run lasts about 30 s, so it does at most 12 requests and the history finishes over a few refreshes.
+const MAX_PER_RUN = config.runsInWidget ? 12 : Infinity;
+const MAX_PER_HOUR = 300;                // safety net shared by all runs; normal days use about 4 per hour
 const KEY_NAME = "garmin_personal_api_key";
 const TOKEN_CACHE = "garmin_token_cache";
 const BASE = "https://personal.connectapi.garmin.com";
@@ -1664,7 +1667,7 @@ const limiter = limiterLib.createLimiter({
     load() { try { return fm.fileExists(REQUEST_LOG_PATH) ? JSON.parse(fm.readString(REQUEST_LOG_PATH)) : null; } catch (e) { return null; } },
     save(o) { fm.writeString(REQUEST_LOG_PATH, JSON.stringify(o)); }
   },
-  maxPerRun: MAX_PER_RUN, maxPerHour: MAX_PER_HOUR, minGapMs: 800,
+  maxPerRun: MAX_PER_RUN, maxPerHour: MAX_PER_HOUR, minGapMs: 1500,
   sleep: ms => new Promise(r => Timer.schedule(ms, false, r))
 });
 function httpError(req, what) {

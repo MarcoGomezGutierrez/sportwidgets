@@ -32,7 +32,9 @@ El instalador solo guarda el fichero: no ejecuta lo descargado y no toca tu clav
 3. Después te preguntará **una sola vez** si quieres **cargar todo tu historial de Garmin** (recomendado: la mascota empieza donde está tu entrenamiento de verdad y se sincroniza con tus datos) o empezar hoy desde el nivel 1.
 4. Ejecutarlo dentro de la app no tiene límite de tiempo, así que es el mejor momento para cargar el historial.
 
-Si ves `CARGANDO` (o `LOADING`) no es un error: el historial se carga por tandas y Garmin no publica sus límites, así que RunPet pide pocos datos cada vez y se pausa una hora si Garmin responde "demasiadas peticiones". Vuelve a pulsar **▶** más tarde y continúa donde lo dejó.
+**Deja Scriptable abierto mientras carga.** RunPet pide los datos a Garmin a un ritmo constante y suave (40 peticiones por minuto, nunca de golpe). Un historial de varios años son unas 40 peticiones, es decir, **uno o dos minutos**; la pantalla puede verse vacía hasta que termina. Si sales de la app antes, no pasa nada: el progreso se guarda y continúa donde lo dejó al volver a pulsar **▶**.
+
+Si ves `CARGANDO` (o `LOADING`) en el widget, es que aún falta historial por cargar. No es un error: ejecútalo dentro de Scriptable para terminarlo rápido (el widget solo carga un poco en cada refresco). Si Garmin respondiera "demasiadas peticiones", RunPet se pausa una hora y no reintenta.
 
 ## Paso 3. Añadir el widget a la pantalla de inicio
 1. Mantén pulsado un hueco de la pantalla de inicio → **+** → **Scriptable**.
