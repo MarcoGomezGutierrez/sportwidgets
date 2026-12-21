@@ -12,13 +12,15 @@ RunPet es una mascota que evoluciona con tus deportes de Garmin. Se instala en *
    - Es solo para tus propios datos. **No la compartas ni la pegues en chats, issues o el código.**
 
 ## Paso 1. Instalar el widget (recomendado: con el instalador)
-El instalador es un script pequeño que descarga el widget desde este repositorio y lo guarda en Scriptable con el nombre `RunPet`.
+El instalador es un script pequeño que descarga desde este repositorio el widget y el visor del salón de la fama, y los guarda en Scriptable con los nombres `RunPet` y `RunPet Hall of Fame`.
 
 1. En el iPhone abre este enlace en Safari:
    <https://raw.githubusercontent.com/MarcoGomezGutierrez/sportwidgets/main/widgets/runpet/install-runpet.js>
 2. Mantén pulsado el texto → **Seleccionar todo** → **Copiar**.
 3. Abre **Scriptable** → **+** (arriba a la derecha) → pega el texto → ponle de nombre `Instalar RunPet`.
 4. Pulsa **▶**. Verás "Instalado" y un botón **Abrir RunPet ahora**.
+
+Si lo instalaste antes de que existiera el salón de la fama, vuelve a pegar este instalador una vez (el viejo solo instala `RunPet`).
 
 El instalador solo guarda el fichero: no ejecuta lo descargado y no toca tu clave ni tu mascota. Puedes leerlo entero antes de ejecutarlo (son unas 50 líneas).
 
@@ -57,6 +59,13 @@ Si ves `CARGANDO` (o `LOADING`) en el widget, es que aún falta historial por ca
 - Ejemplos: `b,retro` · `a,paper,2026-01-01` · `b,arcade,first`.
 
 El idioma (español o inglés) sale del idioma del iPhone.
+
+## Salón de la fama
+Abre la app **Scriptable** y pulsa el script **RunPet Hall of Fame**. Se abre a pantalla completa una página con todas tus criaturas, de la más reciente a la primera: cuándo nacieron y terminaron, nivel, km, días activos, sus estadísticas y si acabaron en **gloria** (nivel 50) o murieron. Arriba está la que vive ahora.
+
+- No usa internet ni tu clave: lee la mascota que guardó `RunPet`. Si lo pulsas antes de ejecutar `RunPet`, te lo dirá.
+- Se actualiza cada vez que el widget refresca; para ver el último estado, abre antes `RunPet` o espera al refresco.
+- Truco: en Scriptable, mantén pulsado el script → **Añadir a pantalla de inicio** y tendrás un icono que lo abre de un toque.
 
 ## Actualizar
 Ejecuta otra vez `Instalar RunPet`. Verás "Actualizado". Tu clave y tu mascota se conservan.

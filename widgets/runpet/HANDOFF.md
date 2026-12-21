@@ -119,7 +119,7 @@ palettes arcade and paper, es/en. Hall of fame page: `runpet-hall.js`, newest fi
 | `tools/garmin-probe.js`, `tools/garmin-calibrate.js` | read-only checks against the real API (each requests a token; do not repeat them often) |
 
 ## 8. Pending / ideas
-- Test `runpet2.js` on a real iPhone (run time, large layout, in-app hall of fame via WebView with `buildHallHtml`).
+- Test `runpet2.js` on a real iPhone (run time, large layout, in-app hall of fame (`runpet2-hall.js`, a separate Scriptable script that opens `buildHallHtml` in a WebView)).
 - Evolution stages and archetypes in the drawing (mutant, drowsy, discipline motifs); small creature at low level in the widget slots.
 - Review the sport to stats table by family; manual rest mode (`pauses`) as a Parameter; km/miles; more palettes.
 - Per-user tuning of the health rules if they feel wrong (everything is in `CFG`; changing it rebuilds the checkpoint).
