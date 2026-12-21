@@ -25,6 +25,7 @@
 const E = require('./runpet-engine.js');
 const E2 = require('./runpet-engine2.js');
 const F = require('./runpet-effort.js');
+const I = require('./runpet-icons.js');
 const S1 = require('./runpet-sync.js');
 const SCHEMA = 2, LAG_DAYS = 7, CHUNK_DAYS = 28, PRIOR_WEEKS = 26, PRIOR_CHUNK_DAYS = 28, ACT_LIMIT = 99, PROFILE_DAYS = 30, SLEEP_DAYS = 400;
 const MIN_REFRESH_MS = 15 * 60000, SLEEP_REFRESH_MS = 6 * 3600000, RECENT_DAYS = 28, POOR_DAYS = 14, ASC_PROBE_FROM = '1990-01-01';
@@ -109,10 +110,11 @@ async function discoverFirstAsc(fetchAsc, fetchRange, today) {
 }
 
 // Per-day row kept for display (km, effort, active, gym).
+// icons: the sports of the day in the order they started (each once, at most 3), for the weekly chart
 function dayRow(list, prof) {
   const info = F.dayInfo(list, prof);
   return { km: Math.round(list.filter(a => F.family(a.typeKey)).reduce((t, a) => t + a.km, 0) * 10) / 10, effort: Math.round(info.effort), active: info.active,
-    gym: list.some(a => { const f = F.family(a.typeKey); return f && f.name === 'strength' }) };
+    gym: list.some(a => { const f = F.family(a.typeKey); return f && f.name === 'strength' }), sports: I.dayIcons(list, 3) };
 }
 function recentOf(today, days) {
   const out = [];
@@ -132,7 +134,7 @@ async function fetchAll(fn, a, b) {
 // The 7 days of the current week for the bars of layout B.
 function weekOf(today, acts, prof) {
   const monday = mondayOf(today);
-  const days = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = E.addDays(monday, i); return { date: d, km: 0, effort: 0, active: false, gym: false, future: d > today } });
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = E.addDays(monday, i); return { date: d, km: 0, effort: 0, active: false, gym: false, sports: [], future: d > today } });
   const by = {};
   acts.forEach(a => { const i = E.diffDays(monday, a.date); if (i >= 0 && i <= 6) (by[i] = by[i] || []).push(a) });
   Object.entries(by).forEach(([i, list]) => { Object.assign(days[i], dayRow(list, prof)) });

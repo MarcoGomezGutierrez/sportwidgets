@@ -220,6 +220,7 @@ const TODAY = '2026-06-01';
     const st = memStore(), A = api();
     const r = await S.sync({ today: TODAY, birth: 'first', fetchRange: A.fetchRange, fetchSleep: A.fetchSleep, fetchZones: A.fetchZones, store: st, budget: Infinity });
     ok('birth=first is the date of the oldest activity', r.birth === '2025-06-02', r.birth);
+    ok('week rows carry the sports of the day (for the chart icons)', r.week.every(d => Array.isArray(d.sports)) && r.week.some(d => d.sports.length > 0), JSON.stringify(r.week.map(d => d.sports)));
     ok('the first day is kept in the checkpoint', JSON.parse(st.raw()).firstDate === '2025-06-02');
     ok('the whole history was played: generations and a hall of fame exist', r.pet.generation >= 1 && r.pet.creatures >= 1 && r.pet.km > 500, 'gen ' + r.pet.generation + ', km ' + r.pet.km);
     const A2 = api(); await S.sync({ today: TODAY, birth: 'first', fetchRange: A2.fetchRange, store: st });

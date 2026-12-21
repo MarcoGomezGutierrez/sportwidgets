@@ -3,7 +3,9 @@
 // by `node tools/build-runpet.js --v2`. The layouts live in runpet-ui.js (shared with the computer preview).
 //
 // Widget Parameter (optional): "layout,palette,birth"
-//   layout:  a (pet is the protagonist) | b (pet + weekly bars)       (small is always a)
+//   layout:  a | b | c, three designs for every size (small, medium, large): a = the pet is the protagonist, b = a different arrangement
+//            with the weekly chart (medium and large) or a mini chart (small) whose bars measure effort, c = like b but the bars measure km
+//            (a day without km, like yoga, has no bar, only its icons)
 //   palette: arcade | paper | retro
 //   birth:   YYYY-MM-DD, or "first". By default the pet is born the day it is created. With a date the pet is born then and
 //            your history since that day is loaded. With "first" it is born on the day of your first Garmin activity.
@@ -40,7 +42,7 @@ function readConfig() {
   if (args.widgetParameter) {
     let p = String(args.widgetParameter).split(",").map(s => s.trim().toLowerCase());
     if (p[0] === "beast") p = p.slice(1); // v1 Parameters started with the species
-    if (p[0] === "a" || p[0] === "b") c.layout = p[0];
+    if (p[0] === "a" || p[0] === "b" || p[0] === "c") c.layout = p[0];
     if (ui.PALETTES[p[1]]) c.palette = p[1];
     if (p[2] === "first" || syncLib.isValidDate(p[2])) c.birth = p[2];
   }

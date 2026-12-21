@@ -2,6 +2,7 @@
 // (runpet-run.js), so the preview shows exactly what the iPhone draws. Needs the globals DrawContext, Color, Rect and Size.
 const engine = require("./runpet-engine.js");
 const creatureLib = require("./runpet-creature.js");
+const iconLib = require("./runpet-icons.js");
 
 // ---------- 5x7 pixel font (drawn with rectangles, no fonts needed) ----------
 const GL = {
@@ -52,19 +53,19 @@ const GL = {
 
 // ---------- texts (es / en) ----------
 const STRINGS = {
-  en: { lv: "LV", xp: "XP", health: "HEALTH", streak: "STREAK", day: "DAY", days: "DAYS", kmWeek: "KM WEEK", loading: "LOADING", offline: "OFFLINE", pet: "PET",
+  en: { lv: "LV", xp: "XP", health: "HEALTH", streak: "STREAK", day: "DAY", days: "DAYS", kmWeek: "KM WEEK", kmShort: "KM", loading: "LOADING", offline: "OFFLINE", pet: "PET",
         mood: { happy: "HAPPY", worried: "WORRIED", sick: "SICK", critical: "CRITICAL", recovering: "RECOVERING", dead: "DEAD", sleepy: "SLEEPY", glory: "GLORY" }, dayLetters: "MTWTFSS" },
-  es: { lv: "NIV", xp: "XP", health: "SALUD", streak: "RACHA", day: "DIA", days: "DIAS", kmWeek: "KM SEMANA", loading: "CARGANDO", offline: "SIN RED", pet: "MASCOTA",
+  es: { lv: "NIV", xp: "XP", health: "SALUD", streak: "RACHA", day: "DIA", days: "DIAS", kmWeek: "KM SEMANA", kmShort: "KM", loading: "CARGANDO", offline: "SIN RED", pet: "MASCOTA",
         mood: { happy: "FELIZ", worried: "PREOCUPADO", sick: "ENFERMO", critical: "CRITICO", recovering: "RECUPERANDO", dead: "MUERTO", sleepy: "CANSADO", glory: "GLORIA" }, dayLetters: "LMXJVSD" }
 };
 const textsFor = lang => STRINGS[String(lang || "en").toLowerCase().startsWith("es") ? "es" : "en"];
 
 // ---------- palettes (only the widget UI; the creature has its own colors) ----------
 const PALETTES = {
-  arcade: { bg: "#14182a", track: "#2a3050", label: "#9aa0c8", lv: "#ffd75e", xp: "#5ec6a0", streak: "#ff9f43", text: "#e8e8ff", today: "#ffd75e", gym: "#e8e8ff", card: "#1b2140", cardEdge: "#262d52", heart: "#ff4d5e", heartOff: "#2c3354", shadow: "#0e1120", onTrack: "#e8e8ff", onFill: "#14182a" },
+  arcade: { bg: "#14182a", track: "#2a3050", label: "#9aa0c8", lv: "#ffd75e", xp: "#5ec6a0", streak: "#ff9f43", text: "#e8e8ff", today: "#ffd75e", gym: "#e8e8ff", card: "#1b2140", cardEdge: "#262d52", heart: "#ff4d5e", heartOff: "#2c3354", shadow: "#0e1120", good: "#7dffb0", warn: "#ffd75e", bad: "#ff6a5e", onTrack: "#e8e8ff", onFill: "#14182a" },
   // retro: four greens like an old handheld LCD; mono = the creature is redrawn with the same four shades
   retro:  { bg: "#8bac0f", track: "#7c9a0e", label: "#306230", lv: "#0f380f", xp: "#306230", streak: "#0f380f", text: "#0f380f", today: "#0f380f", gym: "#0f380f", card: "#9bbc0f", cardEdge: "#306230", heart: "#0f380f", heartOff: "#7c9a0e", shadow: "#7c9a0e", onTrack: "#0f380f", onFill: "#9bbc0f", mono: ["#0f380f", "#306230", "#8bac0f", "#9bbc0f"] },
-  paper:  { bg: "#f4ecd8", track: "#d9cfb4", label: "#5d5d6b", lv: "#b13e53", xp: "#3b5dc9", streak: "#b13e53", text: "#1a1c2c", today: "#b13e53", gym: "#1a1c2c", card: "#ece2c8", cardEdge: "#d9cfb4", heart: "#c9304a", heartOff: "#d9cfb4", shadow: "#c9bf9f", onTrack: "#1a1c2c", onFill: "#f4ecd8" }
+  paper:  { bg: "#f4ecd8", track: "#d9cfb4", label: "#5d5d6b", lv: "#b13e53", xp: "#3b5dc9", streak: "#b13e53", text: "#1a1c2c", today: "#b13e53", gym: "#1a1c2c", card: "#ece2c8", cardEdge: "#d9cfb4", heart: "#c9304a", heartOff: "#d9cfb4", shadow: "#c9bf9f", good: "#2f7d4f", warn: "#a8741a", bad: "#b13e53", onTrack: "#1a1c2c", onFill: "#f4ecd8" }
 };
 
 // ---------- drawing primitives (DrawContext, Color, Rect and Size come from Scriptable or from the Node preview) ----------
@@ -113,8 +114,8 @@ function drawCreature(ctx, cr, x, y, sc) {
     }
   }
 }
-function dumbbell(ctx, x, y, col) { px(ctx, x, y, 2, 6, col); px(ctx, x + 2, y + 2, 8, 2, col); px(ctx, x + 10, y, 2, 6, col); }
-function healthColor(h, P) { if (P && P.mono) return P.lv; /* retro: four greens only */ return h >= 67 ? "#7dffb0" : h >= 34 ? "#ffd75e" : "#ff6a5e"; }
+// the color of the mood text: palette specific (bright on dark backgrounds, dark on paper, retro keeps its four greens)
+function healthColor(h, P) { if (P.mono) return P.lv; return h >= 67 ? P.good : h >= 34 ? P.warn : P.bad; }
 
 // ---------- nicer primitives (cards, hearts, bars, flame, creature standing on a ground shadow) ----------
 function mix(a, b, t) {
@@ -185,31 +186,79 @@ function drawCreatureStanding(ctx, P, cr0, cx, bottom, sc) {
   px(ctx, cx - sw / 2 + 3, bottom + 3, sw - 6, 1, P.shadow);
   drawCreature(ctx, cr, Math.round(cx - (b.c0 + b.w / 2) * sc), bottom - (b.r1 + 1) * sc, sc);
 }
-// Daily effort chart: rounded bars with a light top, dotted average line, today in gold, dumbbell on gym days.
-function chart(ctx, P, T, week, x0, pitch, bw, base, maxH, letterY, ls, floor) {
-  const mx = Math.max(floor || 300, ...week.map(d => d.effort));
+function drawIcon(ctx, x, y, name, col) {
+  (iconLib.ICONS[name] || iconLib.ICONS.other).forEach((row, r) => {
+    let c = 0;
+    while (c < row.length) {
+      if (row[c] !== "#") { c++; continue; }
+      let e = c;
+      while (e < row.length && row[e] === "#") e++;
+      px(ctx, x + c, y + r, e - c, 1, col);
+      c = e;
+    }
+  });
+}
+// Prototype layout "c": the bars measure km instead of effort (a yoga or gym day has no bar, only its icons). Set by render().
+let CHART_KM = false;
+const dayValue = d => (CHART_KM ? d.km : d.effort) || 0;
+function fmtKm(km) { return String(km >= 100 ? Math.round(km) : Math.round(km * 10) / 10); }
+// Daily effort chart: rounded bars with a light top, dotted average line, today in gold. Above each bar: the km of the day and, stacked
+// upwards in the order the activities started, the icon of each sport (at most 3). The bars are as tall as the room left over.
+// maxH = total height of the chart area (bars + km + icons). floor = effort that fills a whole bar at least.
+function chart(ctx, P, T, week, x0, pitch, bw, base, maxH, letterY, ls, floor, opts) {
+  opts = Object.assign({ avg: "dim" }, opts || {}); // the faint dotted average line is the default
+  opts.avg = opts.avg || "dim";
+  const icons = week.map(d => d.sports || (d.gym ? ["strength"] : []));
+  // one honest scale for the whole week: the tallest day fills the area under its km label, so a bar is always as tall as its effort.
+  // The icons live INSIDE the bar (first activity at the bottom) and the ones that do not fit continue above the km number.
+  const maxEffort = week.reduce((m, d) => Math.max(m, dayValue(d)), 0);
+  const perEffort = (maxH - 11) / Math.max(CHART_KM ? 12 : (floor || 120), maxEffort); // a quiet week does not fill the whole chart
   let todayIdx = -1;
   week.forEach((d, i) => { if (!d.future) todayIdx = i; });
-  const done = week.filter(d => !d.future), avg = done.reduce((t, d) => t + d.effort, 0) / Math.max(1, done.length);
   px(ctx, x0 - 3, base + 1, (week.length - 1) * pitch + bw + 6, 1, P.track);
-  if (avg > 0) { const ay = Math.round(base - avg / mx * maxH); for (let x = x0 - 3; x < x0 + (week.length - 1) * pitch + bw + 3; x += 6) px(ctx, x, ay, 3, 1, P.label) }
+  const done = week.filter(d => !d.future), avg = done.reduce((t, d) => t + dayValue(d), 0) / Math.max(1, done.length);
+  const ay = Math.round(base - avg * perEffort), right = x0 + (week.length - 1) * pitch + bw + 3;
+  // average, style "dim": a faint dotted line behind everything, like a chart gridline
+  if (opts.avg === "dim" && avg > 0) for (let x = x0 - 3; x < right; x += 4) px(ctx, x, ay, 2, 1, mix(P.track, P.label, 0.35));
+  // style "marker": two small arrows at the sides pointing at the average height, nothing crosses the labels
+  if (opts.avg === "marker" && avg > 0) {
+    [[x0 - 9, 1], [right + 1, -1]].forEach(([mx0, dir]) => [0, 1, 2].forEach(k => px(ctx, dir > 0 ? mx0 + k : mx0 + 2 - k, ay - 2 + k, 1, 5 - 2 * k, P.label)));
+  }
   week.forEach((d, i) => {
     const x = x0 + i * pitch, isToday = i === todayIdx;
     const col = isToday ? P.today : P.xp;
-    if (d.effort) {
-      const h = Math.max(4, Math.round(d.effort / mx * maxH));
-      round(ctx, x, base - h + 1, bw, h, col);
-      px(ctx, x + 1, base - h + 1, bw - 2, 1, mix(col, "#ffffff", 0.4));
-      px(ctx, x + bw - 3, base - h + 3, 2, h - 3, mix(col, "#000000", 0.18));
-      if (d.gym) dumbbell(ctx, x + (bw - 12) / 2, base - h - 8, P.gym);
-    } else px(ctx, x, base - 1, bw, 2, d.future ? P.card : P.track);
+    if (dayValue(d) > 0) {
+      const h = Math.max(4, Math.round(dayValue(d) * perEffort));
+      const top = base - h + 1;
+      round(ctx, x, top, bw, h, col);
+      px(ctx, x + 1, top, bw - 2, 1, mix(col, "#ffffff", 0.4));
+      px(ctx, x + bw - 3, top + 2, 2, h - 3, mix(col, "#000000", 0.18));
+      const inside = Math.max(0, Math.floor((h - 2) / 10)), ink = P.bg;
+      icons[i].slice(0, inside).forEach((n, k) => drawIcon(ctx, Math.round(x + (bw - 9) / 2) - 1, base - 1 - (k + 1) * 10 + 1, n, ink));
+      let y = top - 2;
+      if (d.km > 0) { y -= 7; const t = fmtKm(d.km); drawText(ctx, t, x + bw / 2, y, 1, isToday ? P.today : P.text, "c"); y -= 2; }
+      icons[i].slice(inside).forEach(n => { y -= 9; drawIcon(ctx, Math.round(x + (bw - 9) / 2), y, n, isToday ? P.today : P.gym); y -= 1; });
+    } else {
+      px(ctx, x, base - 1, bw, 2, d.future ? P.card : P.track);
+      // no bar (for example yoga in the km chart): the icons still stand on the axis
+      let y = base - 2;
+      icons[i].forEach(n => { y -= 9; drawIcon(ctx, Math.round(x + (bw - 9) / 2), y, n, isToday ? P.today : P.gym); y -= 1; });
+    }
     drawText(ctx, T.dayLetters[i], x + bw / 2, letterY, ls, isToday ? P.today : P.label, "c");
+  });
+  // gutter style: the line only shows between the columns and as a darker stripe across the bars that are taller than the average
+  if (opts.avg === "gutter" && avg > 0) week.forEach((d, i) => {
+    const x = x0 + i * pitch;
+    if (d.effort && base - Math.max(4, Math.round(d.effort * perEffort)) + 1 < ay) px(ctx, x + 1, ay, bw - 2, 1, mix(i === todayIdx ? P.today : P.xp, "#000000", 0.4));
+    if (i < week.length - 1) px(ctx, x + bw + 1, ay, pitch - bw - 2, 1, P.label);
+    if (i === 0) px(ctx, x - 3, ay, 3, 1, P.label);
+    if (i === week.length - 1) px(ctx, x + bw, ay, 3, 1, P.label);
   });
 }
 
 // Medium layout B: creature, level, XP and hearts in a left card; kilometers, streak and the weekly chart on the right.
 // Health is 5 hearts = 10 lives (a heart is 20 health, a half heart 10).
-function mediumB(ctx, P, T, data, cr, prog) {
+function mediumB(ctx, P, T, data, cr, prog, avg) {
   const pet = data.pet, hc = healthColor(pet.health, P), counter = "N\u00ba " + pet.creatures;
   const lv = T.lv + " " + pet.level, pct = Math.round(prog * 100) + "%";
   const km = String(data.weekTotal);
@@ -223,7 +272,7 @@ function mediumB(ctx, P, T, data, cr, prog) {
   drawText(ctx, km, 134, 10, 4, P.text); drawText(ctx, "KM", 134 + textWidth(km, 4) + 6, 26, 2, P.label);
   drawText(ctx, counter, 328, 12, 1, P.label, "r");
   flame(ctx, 134, 46, 2, P.streak); drawText(ctx, T.streak + " " + pet.streak, 150, 48, 2, P.streak);
-  chart(ctx, P, T, data.week, 138, 27, 19, 134, 62, 140, 2);
+  chart(ctx, P, T, data.week, 138, 27, 19, 134, 66, 140, 2, 0, { avg: avg, bg: P.bg });
 }
 
 function creatureScale(cr, maxW, maxH, maxS) { const b = creatureBox(cr); return Math.max(1, Math.min(maxS, Math.floor(maxW / b.w), Math.floor(maxH / b.h))); }
@@ -235,17 +284,21 @@ function streakLine(ctx, P, x, y, s, text, align, col, ts) {
   drawText(ctx, text, x0 + 8 * s, y + Math.round((7 * s - 7 * ts) / 2), ts, col);
 }
 
-// Small: everything stacked and centered in one card.
+// Small A: everything stacked and centered in one card. Top: streak (or the state) on the left and the creature number on the right, both on
+// the same line; bottom: the km of the week.
 function smallLayout(ctx, P, T, data, cr, prog) {
-  const pet = data.pet, pct = Math.round(prog * 100) + "%", hc = healthColor(pet.health, P);
+  const pet = data.pet, pct = Math.round(prog * 100) + "%", hc = healthColor(pet.health, P), km = String(data.weekTotal);
   card(ctx, P, 4, 4, 150, 150);
   drawCreatureStanding(ctx, P, cr, 79, 72, creatureScale(cr, 120, 60, 3));
   drawText(ctx, T.lv + " " + pet.level, 79, 81, 2, P.lv, "c", 130);
   fillBar(ctx, P, 14, 99, 130, 11, prog, P.xp, pct);
   hearts(ctx, P, 79 - heartsWidth(3, 2, 5) / 2, 115, 3, 2, pet.health, 5, 5);
-  streakLine(ctx, P, 79, 137, 2, String(pet.streak), "c", P.streak);
+  const gw = textWidth(km, 2) + 4 + textWidth(T.kmShort, 1), gx = Math.round(79 - gw / 2);
+  drawText(ctx, km, gx, 136, 2, P.text);
+  drawText(ctx, T.kmShort, gx + textWidth(km, 2) + 4, 143, 1, P.label);
   if (data.pending || data.offline) statusTag(ctx, P, T, data, 12, 11, "l");
   else if (pet.mood !== "happy") drawText(ctx, T.mood[pet.mood] || "", 12, 11, 1, hc, "l", 62);
+  else streakLine(ctx, P, 12, 11, 1, String(pet.streak), "l", P.streak);
   drawText(ctx, "N\u00ba " + pet.creatures, 146, 11, 1, P.label, "r");
 }
 
@@ -267,7 +320,7 @@ function mediumA(ctx, P, T, data, cr, prog) {
 }
 
 // Large: a pet card on top and a weekly chart card below.
-function largeLayout(ctx, P, T, data, cr, prog) {
+function largeLayout(ctx, P, T, data, cr, prog, avg) {
   const pet = data.pet, pct = Math.round(prog * 100) + "%", hc = healthColor(pet.health, P);
   card(ctx, P, 4, 4, 330, 172);
   drawCreatureStanding(ctx, P, cr, 80, 142, creatureScale(cr, 140, 120, 5));
@@ -281,8 +334,58 @@ function largeLayout(ctx, P, T, data, cr, prog) {
   const km = String(data.weekTotal);
   drawText(ctx, km, 18, 194, 4, P.text);
   drawText(ctx, T.kmWeek, 18 + textWidth(km, 4) + 8, 208, 2, P.label);
-  chart(ctx, P, T, data.week, 24, 44, 30, 326, 96, 332, 2, 180);
+  chart(ctx, P, T, data.week, 24, 44, 30, 326, 100, 332, 2, 180, { avg: avg, bg: P.card });
   statusTag(ctx, P, T, data, 168, 11, "l");
+}
+
+// Small B (and C): level top left, creature number top right, a smaller creature, then streak (left) and km of the week (right) over the XP
+// bar, the hearts and a mini chart of the week (B = effort of each day, C = km of each day).
+function smallB(ctx, P, T, data, cr, prog) {
+  const pet = data.pet, pct = Math.round(prog * 100) + "%", hc = healthColor(pet.health, P), km = String(data.weekTotal);
+  card(ctx, P, 4, 4, 150, 150);
+  drawText(ctx, T.lv, 12, 11, 1, P.label);
+  drawText(ctx, String(pet.level), 12, 21, 3, P.lv);
+  drawText(ctx, "N\u00ba " + pet.creatures, 146, 11, 1, P.label, "r");
+  drawCreatureStanding(ctx, P, cr, 79, 82, creatureScale(cr, 104, 72, 4));
+  // streak on the left, km on the right, same small size as the streak of the small A, on one line over the XP bar
+  streakLine(ctx, P, 12, 86, 1, String(pet.streak), "l", P.streak);
+  drawText(ctx, T.kmShort, 146, 86, 1, P.label, "r");
+  drawText(ctx, km, 146 - textWidth(T.kmShort, 1) - 4, 86, 1, P.text, "r");
+  fillBar(ctx, P, 12, 98, 134, 11, prog, P.xp, pct);
+  hearts(ctx, P, 79 - heartsWidth(3, 2, 5) / 2, 113, 3, 2, pet.health, 5, 5);
+  // a state other than happy (or LOADING / OFFLINE) is written under the hearts, above the mini chart
+  if (data.pending || data.offline) statusTag(ctx, P, T, data, 79, 131, "c");
+  else if (pet.mood !== "happy") drawText(ctx, T.mood[pet.mood] || "", 79, 131, 1, hc, "c", 134);
+  const mx = Math.max(CHART_KM ? 12 : 180, ...data.week.map(dayValue));
+  data.week.forEach((d, i) => {
+    const x = 20 + i * 18, h = dayValue(d) ? Math.max(2, Math.round(dayValue(d) / mx * 8)) : 1;
+    const today = !d.future && (i === data.week.length - 1 || data.week[i + 1].future);
+    round(ctx, x, 147 - h, 12, h, dayValue(d) ? (today ? P.today : P.xp) : P.track);
+  });
+}
+
+// Large B: big creature as the hero, then a row with hearts and XP, then the weekly chart.
+function largeB(ctx, P, T, data, cr, prog, avg) {
+  const pet = data.pet, pct = Math.round(prog * 100) + "%", hc = healthColor(pet.health, P);
+  card(ctx, P, 4, 4, 330, 142);
+  drawCreatureStanding(ctx, P, cr, 169, 122, creatureScale(cr, 170, 104, 6));
+  drawText(ctx, T.lv, 14, 12, 1, P.label);
+  drawText(ctx, String(pet.level), 14, 22, 5, P.lv);
+  drawText(ctx, "N\u00ba " + pet.creatures, 326, 12, 1, P.label, "r");
+  const st = String(pet.streak), sw = 8 * 3 + textWidth(st, 3);
+  streakLine(ctx, P, 326 - sw, 26, 3, st, "l", P.streak);
+  drawText(ctx, T.mood[pet.mood] || "", 169, 130, 2, hc, "c", 200);
+  card(ctx, P, 4, 152, 150, 48);
+  hearts(ctx, P, 79 - heartsWidth(3, 2, 5) / 2, 167, 3, 2, pet.health, 5, 5);
+  card(ctx, P, 160, 152, 174, 48);
+  drawText(ctx, T.xp, 170, 158, 1, P.label);
+  fillBar(ctx, P, 170, 170, 154, 20, prog, P.xp, pct);
+  card(ctx, P, 4, 206, 330, 144);
+  const km = String(data.weekTotal);
+  drawText(ctx, km, 16, 214, 3, P.text);
+  drawText(ctx, T.kmWeek, 16 + textWidth(km, 3) + 8, 224, 2, P.label);
+  chart(ctx, P, T, data.week, 24, 44, 30, 322, 84, 328, 2, 180, { avg: avg, bg: P.card });
+  statusTag(ctx, P, T, data, 170, 158 + 0, "r");
 }
 
 function statusTag(ctx, P, T, data, x, y, align) {
@@ -303,12 +406,14 @@ function render(kind, cfg, data, lang) {
   const L = pet.level;
   const prog = L >= 50 ? 1 : Math.max(0, Math.min(1, (pet.xp - engine.xpForLevel(L)) / (engine.xpForLevel(L + 1) - engine.xpForLevel(L))));
 
-  if (kind === "small") smallLayout(ctx, P, T, data, cr, prog);
-  else if (kind === "medium" && cfg.layout === "a") mediumA(ctx, P, T, data, cr, prog);
+  CHART_KM = cfg.layout === "c";
+  const lay = cfg.layout === "c" ? "b" : cfg.layout; // c = b with km bars (prototype)
+  if (kind === "small") (lay === "b" ? smallB : smallLayout)(ctx, P, T, data, cr, prog);
+  else if (kind === "medium" && lay === "a") mediumA(ctx, P, T, data, cr, prog);
   else if (kind === "medium") { // layout b
-    mediumB(ctx, P, T, data, cr, prog);
+    mediumB(ctx, P, T, data, cr, prog, cfg.avg);
     statusTag(ctx, P, T, data, 330, 4, "r");
-  } else largeLayout(ctx, P, T, data, cr, prog);
+  } else (lay === "b" ? largeB : largeLayout)(ctx, P, T, data, cr, prog, cfg.avg);
   return ctx.getImage();
 }
-if (typeof module !== "undefined") module.exports = { render, textsFor, PALETTES, STRINGS, textWidth };
+if (typeof module !== "undefined") module.exports = { render, textsFor, PALETTES, STRINGS, textWidth, drawText };

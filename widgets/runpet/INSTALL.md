@@ -49,13 +49,13 @@ Si ves `CARGANDO` (o `LOADING`) en el widget, es que aún falta historial por ca
 ### Parameter: `diseño,paleta,nacimiento`
 | Campo | Valores | Por defecto |
 |---|---|---|
-| diseño | `a` (la mascota protagonista) o `b` (mascota + gráfico de la semana, mediano y grande) | `a` |
+| diseño | `a`, `b` o `c`: hay tres diseños para cada tamaño (pequeño, mediano y grande). `b` dibuja las barras de la semana según el **esfuerzo** de cada día (cuenta todos los deportes); `c` es como `b` pero las barras miden los **km** (un día de yoga o gimnasio no tiene barra, solo su icono) | `a` |
 | paleta | `arcade`, `paper` (papel), `retro` (Game Boy) | `arcade` |
 | nacimiento | `AAAA-MM-DD` o `first` | el día que lo instalas |
 
 - Sin `nacimiento`, la mascota **nace el día que la creas** y no mira tu historial antiguo.
 - Con una fecha, nace ese día y se carga tu historial desde entonces. Con `first`, nace el día de tu primera actividad de Garmin.
-- El tamaño pequeño siempre usa el diseño `a`.
+- Sobre cada barra de la semana (mediano `b` y grande) se ven los km del día y el icono del deporte (hasta 3 si hiciste varios).
 - Ejemplos: `b,retro` · `a,paper,2026-01-01` · `b,arcade,first`.
 
 El idioma (español o inglés) sale del idioma del iPhone.

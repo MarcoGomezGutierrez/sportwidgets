@@ -7,7 +7,7 @@ const dir = path.join(__dirname, '..', 'widgets', 'runpet');
 const hallOnly = process.argv.includes('--hall'); // --hall builds runpet2-hall.js (hall of fame page for Scriptable)
 const v2 = process.argv.includes('--v2') || hallOnly; // node tools/build-runpet.js --v2 builds runpet2.js (procedural creatures, every sport)
 const modules = hallOnly ? ['creature-gen', 'runpet-creature', 'runpet-hall'] : v2
-  ? ['runpet-effort', 'runpet-engine', 'runpet-engine2', 'creature-gen', 'runpet-creature', 'runpet-limiter', 'runpet-sync', 'runpet-sync2', 'runpet-ui']
+  ? ['runpet-effort', 'runpet-icons', 'runpet-engine', 'runpet-engine2', 'creature-gen', 'runpet-creature', 'runpet-limiter', 'runpet-sync', 'runpet-sync2', 'runpet-ui']
   : ['runpet-engine', 'beast-generator', 'runpet-sync'];
 const adapter = hallOnly ? 'runpet2-hall-widget' : v2 ? 'runpet2-widget' : 'runpet-widget';
 const outName = hallOnly ? 'runpet2-hall.js' : v2 ? 'runpet2.js' : 'runpet.js';
