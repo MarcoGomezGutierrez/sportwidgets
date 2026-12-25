@@ -59,6 +59,6 @@ const notes = read(path.join(root, 'docs', 'release-notes.md'))
 write('RELEASE_NOTES.md', notes);
 
 if (missing.length) {
-  console.log((process.env.GITHUB_ACTIONS ? '::warning::' : 'WARNING: ') + missing.length + ' guide screenshots are still placeholders: ' + missing.join(', '));
+  console.log('Note: ' + missing.length + ' guide screenshots are still placeholders: ' + missing.join(', '));
   if (process.argv.includes('--strict-shots')) process.exit(1);
 }
