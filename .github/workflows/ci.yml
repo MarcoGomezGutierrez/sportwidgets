@@ -1,0 +1,32 @@
+# Checks every change: tests, generated files up to date, and a development build you can download from the run page.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tests
+        run: node tools/run-tests.js
+      - name: Generated widgets are up to date
+        run: |
+          node tools/build-runpet.js
+          node tools/build-runpet.js --v2
+          node tools/build-runpet.js --hall
+          git diff --exit-code -- widgets
+      - name: Development build
+        run: node tools/build-release.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-build
+          path: dist

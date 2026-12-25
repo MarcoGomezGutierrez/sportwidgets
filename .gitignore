@@ -17,3 +17,6 @@ widgets/runpet/proto/proto-sheet.html
 widgets/runpet/runpet2-checkpoint*.json
 widgets/runpet/hall-of-fame.html
 widgets/runpet/runpet2-requests.json
+
+# release build
+dist/

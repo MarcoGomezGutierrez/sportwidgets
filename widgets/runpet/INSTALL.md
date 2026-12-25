@@ -1,5 +1,7 @@
 # Instalar RunPet en tu iPhone
 
+> 📲 **Hay un instalador nuevo y más cómodo** que incluye todos los widgets: [guía de instalación](../../docs/install/es.md). Esta página describe el instalador anterior.
+
 RunPet es una mascota que evoluciona con tus deportes de Garmin. Se instala en **5 minutos**, sin servidor y sin cuenta de desarrollador de Apple.
 
 > Estado: el instalador y el widget se han probado con simuladores y en el ordenador con datos reales. **Falta probarlos en un iPhone real**; si algo falla, abre un issue con el mensaje que veas (sin tu clave).

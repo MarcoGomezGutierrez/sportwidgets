@@ -1,29 +1,30 @@
-// Km semanales - widget retro para Scriptable (iPhone)
-// Lee tus carreras de la semana (lunes a domingo) de la Personal API de Garmin.
-// La clave se guarda en el llavero del iPhone la primera vez que ejecutas el script
-// dentro de Scriptable (o reutiliza la de garmin-token-test.js).
+// Weekly km: retro widget for Scriptable (iPhone). Garmin compatible.
+// Reads this week's runs (Monday to Sunday) from the Garmin Personal API.
+// The key is stored in the iPhone Keychain the first time you run the script inside Scriptable
+// (the same key used by the other widgets and by garmin-token-test.js).
+// Texts are in Spanish or English depending on the language of the iPhone.
 //
-// Parametro del widget (opcional): "estilo,atleta,pose"
-//   estilo: arcade | gameboy | papel
-//   atleta: m (hombre) | f (mujer)
-//   pose:   1 | 2 | 3 | 4
-//   Ejemplo: gameboy,f,3
+// Widget Parameter (optional): "style,athlete,pose"
+//   style:   arcade | gameboy | paper   ("papel", the old name of paper, still works)
+//   athlete: m (man) | f (woman)
+//   pose:    1 | 2 | 3 | 4
+//   Example: gameboy,f,3
 
 const DEFAULTS = { style: "arcade", athlete: "m", pose: 1 };
-const DEMO_DAYS = [8.2, 0, 6.1, 5.5, 0, 12.6, 0]; // lunes a domingo, en km
+const DEMO_DAYS = [8.2, 0, 6.1, 5.5, 0, 12.6, 0]; // Monday to Sunday, in km
 const POSES = [0.12, 0.3, 0.55, 0.8];
 
 const STYLES = {
   arcade: { bg: "#1a1c2c", bd: "#333c57", tx: "#f4f4f4", lb: "#ffcd75", un: "#ef7d57", on: "#a7f070", td: "#ffcd75", off: "#333c57", mu: "#94b0c2", shoe: "#f4f4f4", eye: "#1a1c2c", sk: "#f4b78e", skd: "#c98a63", gb: false },
   gameboy: { bg: "#9bbc0f", bd: "#306230", tx: "#0f380f", lb: "#306230", un: "#306230", on: "#306230", td: "#0f380f", off: "#8bac0f", mu: "#306230", shoe: "#0f380f", eye: "#9bbc0f", sk: "#0f380f", skd: "#306230", gb: true },
-  papel: { bg: "#f4ecd8", bd: "#1a1c2c", tx: "#1a1c2c", lb: "#b13e53", un: "#b13e53", on: "#3b5dc9", td: "#b13e53", off: "#d9cfb4", mu: "#5d5d6b", shoe: "#1a1c2c", eye: "#1a1c2c", sk: "#f4b78e", skd: "#c98a63", gb: false }
+  paper: { bg: "#f4ecd8", bd: "#1a1c2c", tx: "#1a1c2c", lb: "#b13e53", un: "#b13e53", on: "#3b5dc9", td: "#b13e53", off: "#d9cfb4", mu: "#5d5d6b", shoe: "#1a1c2c", eye: "#1a1c2c", sk: "#f4b78e", skd: "#c98a63", gb: false }
 };
 const ATHLETES = {
   m: { hair: "#38271f", band: "#b13e53", top: "#ef7d57", topd: "#b5532f", bo: "#3b5dc9" },
   f: { hair: "#7a4a2b", band: "#ffcd75", top: "#41a6f6", topd: "#2d73b3", bo: "#5d275d" }
 };
 
-// Fuente de pixeles 5x7 (se dibuja con rectangulos, no hace falta instalar fuentes)
+// 5x7 pixel font (drawn with rectangles, no fonts needed)
 const GL = {
   "0": [".###.", "#...#", "#..##", "#.#.#", "##..#", "#...#", ".###."],
   "1": ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."],
@@ -52,15 +53,26 @@ const GL = {
   "O": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
   "R": ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
   "T": ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
-  "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."]
+  "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  "F": ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
+  "W": ["#...#", "#...#", "#...#", "#.#.#", "#.#.#", "##.##", "#...#"]
 };
-const DAY_LETTERS = "LMXJVSD";
 
-// ---------- configuracion ----------
+// ---------- texts (es / en); drawn texts can only use letters of the pixel font ----------
+const STRINGS = {
+  en: { week: "WEEK", noData: "NO DATA", last4: "LAST 4 WEEKS", weekShort: "W", dayLetters: "MTWTFSS",
+        keyTitle: "Garmin key", keyMsg: "Paste your Personal API Key (it is stored in the iPhone Keychain).", keyField: "key", save: "Save", cancel: "Cancel" },
+  es: { week: "SEMANA", noData: "SIN DATOS", last4: "ULTIMAS 4 SEMANAS", weekShort: "S", dayLetters: "LMXJVSD",
+        keyTitle: "Clave de Garmin", keyMsg: "Pega tu Personal API Key (se guarda en el llavero del iPhone).", keyField: "clave", save: "Guardar", cancel: "Cancelar" }
+};
+const T = STRINGS[String(Device.language()).toLowerCase().startsWith("es") ? "es" : "en"];
+
+// ---------- configuration ----------
 function readConfig() {
   const c = Object.assign({}, DEFAULTS);
   if (args.widgetParameter) {
     const p = String(args.widgetParameter).split(",").map(s => s.trim().toLowerCase());
+    if (p[0] === "papel") p[0] = "paper"; // old name
     if (STYLES[p[0]]) c.style = p[0];
     if (p[1] === "m" || p[1] === "f") c.athlete = p[1];
     const n = parseInt(p[2], 10);
@@ -69,13 +81,13 @@ function readConfig() {
   return c;
 }
 
-// ---------- datos de Garmin (Personal API) ----------
-const USE_DEMO = false; // true = usa los datos de ejemplo en vez de Garmin
-const KEY_NAME = "garmin_personal_api_key";   // la misma clave que usa garmin-token-test.js
+// ---------- Garmin data (Personal API) ----------
+const USE_DEMO = false; // true = made-up data instead of Garmin
+const KEY_NAME = "garmin_personal_api_key";   // the same key garmin-token-test.js uses
 const TOKEN_CACHE = "garmin_token_cache";
 const BASE = "https://personal.connectapi.garmin.com";
 const fm = FileManager.local();
-const CACHE_PATH = fm.joinPath(fm.documentsDirectory(), "km-semanales-cache.json");
+const CACHE_PATH = fm.joinPath(fm.documentsDirectory(), "weekly-km-cache.json");
 
 function pad2(n) { return String(n).padStart(2, "0"); }
 function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
@@ -105,11 +117,11 @@ async function getKey() {
   if (Keychain.contains(KEY_NAME)) return Keychain.get(KEY_NAME);
   if (config.runsInWidget) return null;
   const a = new Alert();
-  a.title = "Clave de Garmin";
-  a.message = "Pega tu Personal API Key (se guarda en el llavero del iPhone).";
-  a.addSecureTextField("clave");
-  a.addAction("Guardar");
-  a.addCancelAction("Cancelar");
+  a.title = T.keyTitle;
+  a.message = T.keyMsg;
+  a.addSecureTextField(T.keyField);
+  a.addAction(T.save);
+  a.addCancelAction(T.cancel);
   if ((await a.present()) === -1) return null;
   const k = a.textFieldValue(0).trim();
   if (!k) return null;
@@ -133,7 +145,7 @@ async function getToken(key) {
     const j = JSON.parse(body);
     token = j.access_token || j.token;
   }
-  if (!token) throw new Error("respuesta sin token");
+  if (!token) throw new Error("response without token");
   const exp = jwtExpMs(token) || (Date.now() + 3600000);
   Keychain.set(TOKEN_CACHE, JSON.stringify({ token: token, exp: exp }));
   return token;
@@ -152,9 +164,9 @@ async function fetchWeek(key) {
       if (Keychain.contains(TOKEN_CACHE)) Keychain.remove(TOKEN_CACHE);
       continue;
     }
-    if (st !== 200) throw new Error("actividades HTTP " + st);
+    if (st !== 200) throw new Error("activities HTTP " + st);
     const list = JSON.parse(text);
-    if (!Array.isArray(list)) throw new Error("respuesta inesperada");
+    if (!Array.isArray(list)) throw new Error("unexpected response");
     const days = [0, 0, 0, 0, 0, 0, 0];
     const weeks = [0, 0, 0, 0];
     for (const a of list) {
@@ -170,7 +182,7 @@ async function fetchWeek(key) {
     }
     return { days: days, weeks: weeks };
   }
-  throw new Error("no autorizado");
+  throw new Error("not authorized");
 }
 async function getWeekData() {
   if (USE_DEMO) {
@@ -179,7 +191,7 @@ async function getWeekData() {
   const w = weekRange();
   try {
     const key = await getKey();
-    if (!key) throw new Error("sin clave");
+    if (!key) throw new Error("no key");
     const res = await fetchWeek(key);
     fm.writeString(CACHE_PATH, JSON.stringify({ week: w.from, days: res.days, weeks: res.weeks }));
     return { days: res.days, weeks: res.weeks, ok: true };
@@ -197,7 +209,7 @@ async function getWeekData() {
   }
 }
 
-// ---------- corredor de pixel art ----------
+// ---------- pixel art runner ----------
 const GW = 26, GH = 26;
 function newGrid() {
   const g = [];
@@ -292,7 +304,7 @@ function runnerGrid(ph, gen, C) {
   return g;
 }
 
-// ---------- dibujo ----------
+// ---------- drawing ----------
 function px(ctx, x, y, w, h, col) {
   ctx.setFillColor(new Color(col));
   ctx.fillRect(new Rect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)));
@@ -332,8 +344,8 @@ function drawBars(ctx, S, days, today, x0, pitch, bw, yb, maxH, ls, vals) {
       const t = String(Math.round(d));
       drawText(ctx, t, x + (bw - textWidth(t, ls)) / 2, yb - h - 16, ls, i === today ? S.lb : S.mu);
     }
-    const lw = textWidth(DAY_LETTERS[i], ls);
-    drawText(ctx, DAY_LETTERS[i], x + (bw - lw) / 2, yb + 6, ls, i === today ? S.lb : S.mu);
+    const lw = textWidth(T.dayLetters[i], ls);
+    drawText(ctx, T.dayLetters[i], x + (bw - lw) / 2, yb + 6, ls, i === today ? S.lb : S.mu);
   }
 }
 function isoWeek(d) {
@@ -362,13 +374,13 @@ function render(kind, cfg, data) {
   px(ctx, 0, 0, W, H, S.bg);
 
   if (kind === "small") {
-    drawText(ctx, data.ok ? "SEMANA" : "SIN DATOS", 12, 12, 2, S.lb);
+    drawText(ctx, data.ok ? T.week : T.noData, 12, 12, 2, S.lb);
     drawText(ctx, TOT, 12, 32, 4, S.tx);
     drawText(ctx, "KM", 12, 64, 2, S.un);
     drawSprite(ctx, grid, 2, 100, 4);
     drawBars(ctx, S, days, today, 16, 19, 13, 126, 38, 2);
   } else if (kind === "medium") {
-    drawText(ctx, data.ok ? "SEMANA " + isoWeek(new Date()) : "SIN DATOS", 16, 12, 2, S.lb);
+    drawText(ctx, data.ok ? T.week + " " + isoWeek(new Date()) : T.noData, 16, 12, 2, S.lb);
     drawText(ctx, TOT, 16, 32, 6, S.tx);
     drawText(ctx, "KM", 16 + textWidth(TOT, 6) + 10, 32 + 21, 3, S.un);
     drawSprite(ctx, grid, 3, 244, 2);
@@ -378,19 +390,19 @@ function render(kind, cfg, data) {
     wk[3] = total;
     const now = new Date();
     const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    drawText(ctx, data.ok ? "SEMANA " + isoWeek(now) : "SIN DATOS", 16, 14, 2, S.lb);
+    drawText(ctx, data.ok ? T.week + " " + isoWeek(now) : T.noData, 16, 14, 2, S.lb);
     drawText(ctx, TOT, 16, 34, 7, S.tx);
     drawText(ctx, "KM", 16 + textWidth(TOT, 7) + 8, 34 + 28, 3, S.un);
     drawSprite(ctx, grid, 5, 200, 6);
     drawBars(ctx, S, days, today, 22, 44, 32, 224, 70, 2, true);
     px(ctx, 16, 250, 306, 2, S.off);
-    drawText(ctx, "ULTIMAS 4 SEMANAS", 16, 260, 2, S.lb);
+    drawText(ctx, T.last4, 16, 260, 2, S.lb);
     const wmax = Math.max(10, Math.max.apply(null, wk));
     for (let i = 0; i < 4; i++) {
       const y = 284 + i * 16;
       const wn = isoWeek(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 7 * (3 - i)));
       const len = Math.max(3, Math.round(wk[i] / wmax * 190));
-      drawText(ctx, "S" + wn, 16, y - 2, 2, i === 3 ? S.lb : S.mu);
+      drawText(ctx, T.weekShort + wn, 16, y - 2, 2, i === 3 ? S.lb : S.mu);
       px(ctx, 62, y, len, 10, i === 3 ? S.td : S.on);
       drawText(ctx, wk[i].toFixed(1), 62 + len + 8, y - 2, 2, i === 3 ? S.tx : S.mu);
     }
@@ -413,7 +425,7 @@ function buildWidget(kind, cfg, data) {
   return w;
 }
 
-// ---------- ejecucion ----------
+// ---------- run ----------
 const cfg = readConfig();
 const data = await getWeekData();
 if (config.runsInWidget) {

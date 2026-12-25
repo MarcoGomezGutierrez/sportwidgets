@@ -1,0 +1,13 @@
+[
+  { "file": "01-app-store.png", "lines": ["SCRIPTABLE", "EN LA", "APP STORE"] },
+  { "file": "02-garmin-key-page.png", "lines": ["PAGINA DE", "LA CLAVE EN", "GARMIN"] },
+  { "file": "03-garmin-key-options.png", "lines": ["CREAR CLAVE", "Y CADUCIDAD"] },
+  { "file": "04-download.png", "lines": ["DESCARGA", "EN SAFARI"] },
+  { "file": "05-open-with.png", "lines": ["ABRIR CON", "SCRIPTABLE"] },
+  { "file": "06-import.png", "lines": ["ANADIR A", "SCRIPTABLE"] },
+  { "file": "07-install.png", "lines": ["INSTALADOR", "INSTALAR"] },
+  { "file": "08-key.png", "lines": ["INSTALADOR", "CLAVE"] },
+  { "file": "09-add-widget.png", "lines": ["GALERIA DE", "WIDGETS"] },
+  { "file": "10-edit-widget.png", "lines": ["EDITAR", "WIDGET"] },
+  { "file": "11-home.png", "lines": ["RESULTADO", "FINAL"] }
+]

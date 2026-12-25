@@ -1,0 +1,44 @@
+# Publishes a release when a version tag is pushed:  git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1
+# While the project is 0.x every release is a beta, but it is published as a normal release because the fixed link
+# releases/latest/download/... (used by the guide and the installer) ignores GitHub "pre-releases".
+# From 1.0.0 on, tags with a suffix (v1.2.0-beta.1) become pre-releases and do not reach normal users.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the notes list the commits since the previous tag
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node tools/build-release.js "--tag=$TAG"
+      - name: Publish
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kind="--latest"
+          title="SportWidgets $TAG"
+          case "$TAG" in
+            v0.*) title="$title (beta)" ;;
+            *-*) title="$title (beta)"; kind="--prerelease" ;;
+          esac
+          gh release create "$TAG" --verify-tag $kind --title "$title" --notes-file dist/RELEASE_NOTES.md \
+            dist/SportWidgets.scriptable dist/SportWidgets.js dist/weekly-km.js dist/runpet2.js dist/runpet2-hall.js dist/manifest.json

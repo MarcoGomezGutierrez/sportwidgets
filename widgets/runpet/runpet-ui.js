@@ -416,4 +416,4 @@ function render(kind, cfg, data, lang) {
   } else (lay === "b" ? largeB : largeLayout)(ctx, P, T, data, cr, prog, cfg.avg);
   return ctx.getImage();
 }
-if (typeof module !== "undefined") module.exports = { render, textsFor, PALETTES, STRINGS, textWidth, drawText };
+if (typeof module !== "undefined") module.exports = { render, textsFor, PALETTES, STRINGS, textWidth, drawText, GL };

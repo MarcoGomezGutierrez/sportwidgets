@@ -1,0 +1,87 @@
+{
+  "installer": {
+    "file": "SportWidgets.js",
+    "scriptName": "SportWidgets",
+    "icon": { "color": "deep-green", "glyph": "magic" }
+  },
+  "widgets": [
+    {
+      "id": "weekly-km",
+      "source": "widgets/weekly-km/weekly-km.js",
+      "file": "weekly-km.js",
+      "scriptName": "Weekly Km",
+      "icon": { "color": "orange", "glyph": "magic" },
+      "title": { "es": "Km semanales", "en": "Weekly km" },
+      "parameters": [
+        {
+          "title": { "es": "Estilo", "en": "Style" },
+          "options": [
+            { "value": "arcade", "label": { "es": "Arcade (oscuro)", "en": "Arcade (dark)" } },
+            { "value": "gameboy", "label": { "es": "Consola verde", "en": "Green handheld" } },
+            { "value": "paper", "label": { "es": "Papel (claro)", "en": "Paper (light)" } }
+          ]
+        },
+        {
+          "title": { "es": "Atleta", "en": "Athlete" },
+          "options": [
+            { "value": "m", "label": { "es": "Hombre", "en": "Man" } },
+            { "value": "f", "label": { "es": "Mujer", "en": "Woman" } }
+          ]
+        },
+        {
+          "title": { "es": "Pose del corredor", "en": "Runner pose" },
+          "options": [
+            { "value": "1", "label": { "es": "Pose 1", "en": "Pose 1" } },
+            { "value": "2", "label": { "es": "Pose 2", "en": "Pose 2" } },
+            { "value": "3", "label": { "es": "Pose 3", "en": "Pose 3" } },
+            { "value": "4", "label": { "es": "Pose 4", "en": "Pose 4" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runpet",
+      "source": "widgets/runpet/runpet2.js",
+      "file": "runpet2.js",
+      "scriptName": "RunPet",
+      "icon": { "color": "purple", "glyph": "magic" },
+      "title": { "es": "RunPet (mascota)", "en": "RunPet (pet)" },
+      "parameters": [
+        {
+          "title": { "es": "Diseño", "en": "Layout" },
+          "options": [
+            { "value": "a", "label": { "es": "La mascota protagonista", "en": "Big pet" } },
+            { "value": "b", "label": { "es": "Con barras de esfuerzo", "en": "With effort bars" } },
+            { "value": "c", "label": { "es": "Con barras de km", "en": "With km bars" } }
+          ]
+        },
+        {
+          "title": { "es": "Colores", "en": "Colors" },
+          "options": [
+            { "value": "arcade", "label": { "es": "Arcade (oscuro)", "en": "Arcade (dark)" } },
+            { "value": "paper", "label": { "es": "Papel (claro)", "en": "Paper (light)" } },
+            { "value": "retro", "label": { "es": "Retro (verde)", "en": "Retro (green)" } }
+          ]
+        },
+        {
+          "title": { "es": "¿Cuándo nace la mascota?", "en": "When is the pet born?" },
+          "options": [
+            { "value": "", "label": { "es": "Hoy", "en": "Today" } },
+            { "value": "first", "label": { "es": "En mi primera actividad", "en": "On my first activity" } },
+            { "value": "", "input": "date", "label": { "es": "En otra fecha...", "en": "On another date..." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "runpet-hall",
+      "source": "widgets/runpet/runpet2-hall.js",
+      "file": "runpet2-hall.js",
+      "scriptName": "RunPet Hall of Fame",
+      "icon": { "color": "yellow", "glyph": "magic" },
+      "title": { "es": "Salón de la fama de RunPet", "en": "RunPet hall of fame" },
+      "page": true,
+      "parameters": []
+    }
+  ]
+}
