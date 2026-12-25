@@ -39,19 +39,22 @@ widgets/weekly-km/   weekly km widget (done and tested on iPhone)
 widgets/runpet/      evolving pet (in development)
 installer/           installer.js (the only file users download), sha256.js, catalog.json (published widgets and their Parameters)
 docs/install/        es.md, en.md (install guide), shots.json (screenshot list), img/
+docs/widgets/         es/ and en/: one page per widget (<catalog id>.md) with all its Parameters
 docs/release-notes.md  template of the release text
 .github/workflows/   ci.yml (tests + dev build), release.yml (publishes on a v* tag)
 tools/               garmin-token-test.js, garmin-probe.js, garmin-calibrate.js, build-runpet.js, bundle.js, build-release.js,
                      build-guide-images.js, png.js, scriptable-mock.js, run-tests.js, test-installer.js
 ```
 
-## Releases and installer (beta, not verified on a real iPhone)
+## Releases and installer (beta)
+- Verified on a real iPhone (2026-12-25, v0.1.0-beta.1): import of the `.scriptable` file through Share > Scriptable, installation of the 3 scripts, menus, pasting and checking a key, and RunPet as a large widget. Not verified yet: self-update, previews, Weekly Km from the installer.
+- Garmin allows only ONE Personal API key per account: creating a new one requires deleting the active one, which stops working everywhere.
 - Users download **one file**, `SportWidgets.scriptable`. The installer reads `manifest.json` from the latest release, downloads every widget of that same tag, checks its SHA-256 and writes it next to itself. Script names `RunPet` and `RunPet Hall of Fame` are the same as in the older `install-runpet.js`, so it updates those installations (key, pet and placed widgets are kept). It also updates itself, stores and tests the Garmin key (through `runpet-limiter.js`, sharing its request log), builds the Parameter and opens previews (`scriptable:///run/<name>`).
 - Publish: `git tag v0.1.0-beta.1 && git push origin v0.1.0-beta.1`. Never publish a tag without Marco's approval.
 - While the version is 0.x everything is beta but is published as a **normal** release: `releases/latest/download/...` ignores GitHub pre-releases. From 1.0.0 on, tags with a suffix become pre-releases.
-- To publish a new widget add it to `installer/catalog.json`. v1 `runpet.js` is not published on purpose. Do not change a published `scriptName`: users would keep the old script.
+- To publish a new widget add it to `installer/catalog.json`. When a widget or a Parameter is added or changed, also update `docs/widgets/es/<id>.md`, `docs/widgets/en/<id>.md`, the table in "Personalizar"/"Customize" of both guides and the pictures in `build-guide-images.js` (a test fails if a value or a link is missing). v1 `runpet.js` is not published on purpose. Do not change a published `scriptName`: users would keep the old script.
 - An incompatible `manifest.json` needs a new `schema` number; old installers then ask to download the installer again.
-- Screenshots: replace the placeholder in `docs/install/img/` with the same file name. `build-guide-images.js` never overwrites a real one. No key or personal data may be visible.
+- Screenshots: replace the placeholder in `docs/install/img/` with the same file name. `build-guide-images.js` never overwrites a real one. No key or personal data may be visible: cover contacts, photos and other files with solid boxes (never blur), crop the status bar (time, battery) and resize to 440 px wide.
 - `node tools/run-tests.js` runs all tests in parallel; run it before every commit that touches code. CI fails if `runpet.js`, `runpet2.js` or `runpet2-hall.js` are not rebuilt. `"page": true` in the catalog marks scripts that are opened, not placed as widgets.
 
 ## runpet: the evolving pet (in development)
@@ -118,7 +121,7 @@ Activity format: `{date:'YYYY-MM-DD', type:'run'|'gym', km, minutes}`. Pet state
 7. ~~Rebirth flood~~ DONE in the v2 engine: the pet stays dead until the next active day. The v1 engine still has the problem (v1 is kept only until v2 is validated on the iPhone).
 8. Tune thresholds and difficulty (`CFG`) with real Garmin data.
 9. ~~Translate the weekly-km widget~~ DONE: English code, es/en texts by `Device.language()`, style `paper` (the old value `papel` still works).
-10. Try the release flow on a real iPhone (import of the `.scriptable` file, installer, previews) and take the 11 guide screenshots.
+10. ~~Guide screenshots~~ DONE (23, taken on a real iPhone and redacted). Still to verify on the iPhone: self-update, previews and Weekly Km from the installer.
 
 ## Test flow with real Garmin data (on the computer)
 1. `node garmin-fetch.js --from=2026-09-01` -> creates `activities.json` (date, type, km, seconds; no GPS, no names). Prints the `typeKey`s found so you can decide which ones count as gym.

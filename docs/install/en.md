@@ -2,7 +2,7 @@
 
 [Español](es.md) · [Latest version](https://github.com/MarcoGomezGutierrez/sportwidgets/releases/latest)
 
-> 🧪 **Beta**: it may contain bugs. Some screenshots are in Spanish.
+> 🧪 **Beta**: it may contain bugs. The screenshots are in Spanish, but the buttons are in the same place.
 
 <img src="img/widget-weekly-km-medium-en.png" width="300"> <img src="img/widget-runpet-medium-b-en.png" width="300">
 
@@ -27,60 +27,97 @@ On the iPhone, in **Safari**, tap this link and accept the download:
 
 It is **the only file you have to download**, whichever widget you want.
 
-<img src="img/04-download.png" width="220">
+<img src="img/02-download.png" width="220">
 
 ## 3. Open it with Scriptable
 
-1. Open the **Files** app > **Downloads** and tap `SportWidgets.scriptable`.
-2. If it does not open by itself, long press it > **Share** > **Scriptable**.
-3. Confirm to add it.
+1. Open the **Files** app > **Downloads** and find `SportWidgets.scriptable`.
+2. Long press it > **Share** > **Scriptable**.
+3. Tap **Add to My Scripts**. You will see code: this is normal, you do not have to touch anything.
 
-<img src="img/05-open-with.png" width="220"> <img src="img/06-import.png" width="220">
+<img src="img/03-file.png" width="220"> <img src="img/04-share.png" width="220"> <img src="img/05-import.png" width="220">
 
 Not working? Use the [alternative method](#alternative-method).
 
 ## 4. Install the widgets
 
-In Scriptable, tap **SportWidgets**. The installer opens: tap **Install**.
+1. Tap ▶ at the bottom right. If you closed that screen, open Scriptable and tap the **SportWidgets** card.
+2. Tap **Install** and wait for **Installed**.
 
-<img src="img/07-install.png" width="220">
+<img src="img/06-run.png" width="220"> <img src="img/07-install.png" width="220"> <img src="img/08-installed.png" width="220">
 
 ## 5. Connect your Garmin data
 
 The installer asks for your **personal key**. It is free and everyone uses their own.
 
+### Open the key screen
+
+It appears by itself after the installation. If you closed it, open Scriptable, tap **SportWidgets** and choose **Garmin key**.
+
+<img src="img/09-menu.png" width="220"> <img src="img/10-key-start.png" width="220">
+
+### Create the key on Garmin
+
 1. Tap **Create my key**. [This Garmin Connect page](https://connect.garmin.com/app/settings/personalApiToken) opens: sign in.
 2. Tap **Create Key** and accept the terms.
-3. Choose the expiration: 30, 90 or 180 days, or one year. When it expires you will need a new one.
-4. **Copy the key**: Garmin shows it only once. If you lose it, delete it and create another.
-5. Close the page, paste the key into the installer and tap **Save**.
+3. Choose the expiration: 30, 90 or 180 days, or one year. When it expires you will need a new one. Tap **Create**.
+4. Tap the copy button and then **Done**. Garmin shows the key only once.
 
-<img src="img/02-garmin-key-page.png" width="220"> <img src="img/03-garmin-key-options.png" width="220"> <img src="img/08-key.png" width="220">
+<img src="img/11-garmin-key-create.png" width="220"> <img src="img/12-garmin-key-options.png" width="220"> <img src="img/13-garmin-key-copy.png" width="220">
+
+### Paste it into the installer
+
+1. Close the Garmin page: you will be back in Scriptable.
+2. Paste the key into the installer and tap **Save**. You should see **The key works**.
+
+<img src="img/14-key-paste.png" width="220"> <img src="img/15-key-ok.png" width="220">
+
+<details>
+<summary><b>Does Garmin say you already have an active key?</b></summary>
+
+Garmin allows only **one key at a time** and never shows it again.
+
+- If you saved it, use it: tap **I already have a key**.
+- If you lost it, delete it on that page and create another. The old one will stop working in any other app where you use it.
+- To replace the one already stored on the iPhone: **SportWidgets** > **Garmin key** > **Change the key**.
+
+<img src="img/21-garmin-key-existing.png" width="220"> <img src="img/22-key-change.png" width="220">
+
+</details>
 
 > 🔒 **The key is like a password.** Never share it or show it in screenshots or issues. It is stored in the Keychain of your iPhone and only sent to Garmin.
 
 ## 6. Put the widget on the home screen
 
-1. Long press an empty area of the home screen.
-2. Tap **Edit** > **Add Widget** and look for **Scriptable**.
-3. Choose the size and tap **Add Widget**.
-4. Long press the new widget > **Edit Widget**.
-5. In **Script**, choose `Weekly Km` or `RunPet`.
+1. Long press an empty area of the home screen and tap **Edit** > **Add Widget**.
+2. Look for **Scriptable**.
+3. Swipe to choose the size and tap **Add Widget**.
 
-<img src="img/09-add-widget.png" width="220"> <img src="img/10-edit-widget.png" width="220"> <img src="img/11-home.png" width="220">
+<img src="img/16-add-widget-menu.png" width="220"> <img src="img/17-search-scriptable.png" width="220"> <img src="img/18-choose-size.png" width="220">
+
+4. Long press the new widget > **Edit Widget**.
+5. In **Script**, choose `RunPet` or `Weekly Km`. Leave **Parameter** empty or [customize it](#customize).
+
+<img src="img/19-edit-widget.png" width="220"> <img src="img/20-home.png" width="220">
 
 Done! iOS decides when it refreshes, usually every 15-30 minutes.
 
 ## Customize
 
-Open **SportWidgets** > **Customize a widget** and choose the options. A text is copied: paste it in **Edit Widget** > **Parameter**.
+Colors, layout and other options are written in the **Parameter** field of the widget. If you leave it empty, the default values are used.
 
-| Widget | Format | Example |
-|---|---|---|
-| Weekly km | `style,athlete,pose` | `gameboy,f,3` |
-| RunPet | `layout,colors,birth` | `b,paper,2026-01-01` |
+1. Get the text in one of these two ways:
+   - **With help:** open **SportWidgets** > **Customize a widget** and choose the options. The text is copied for you.
+   - **By hand:** look it up in the table below.
+2. On the home screen, long press the widget > **Edit Widget**.
+3. Paste or type the text in **Parameter**, the field marked in red, and tap outside to close.
 
-In RunPet, the layout is `a` (big pet), `b` (effort bars) or `c` (km bars), and the colors `arcade`, `paper` or `retro`.
+<img src="img/09-menu.png" width="220"> <img src="img/23-parameter.png" width="220">
+
+| Widget | Script | Format | Example | All the options |
+|---|---|---|---|---|
+| Weekly km | `Weekly Km` | `style,athlete,pose` | `gameboy,f,3` | [See parameters](../widgets/en/weekly-km.md) |
+| RunPet | `RunPet` | `layout,colors,birth` | `b,paper,2026-01-01` | [See parameters](../widgets/en/runpet.md) |
 
 The first time you open **RunPet** inside Scriptable it asks whether to load your whole history. It takes one or two minutes: keep the app open. If the widget shows **LOADING**, there is still history to read.
 

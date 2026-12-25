@@ -27,60 +27,97 @@ Desde el iPhone, en **Safari**, pulsa este enlace y acepta la descarga:
 
 Es **el único archivo que tienes que descargar**, sea cual sea el widget que quieras.
 
-<img src="img/04-download.png" width="220">
+<img src="img/02-download.png" width="220">
 
 ## 3. Ábrelo con Scriptable
 
-1. Abre la app **Archivos** > **Descargas** y pulsa `SportWidgets.scriptable`.
-2. Si no se abre solo, mantenlo pulsado > **Compartir** > **Scriptable**.
-3. Confirma para añadirlo.
+1. Abre la app **Archivos** > **Descargas** y busca `SportWidgets.scriptable`.
+2. Mantenlo pulsado > **Compartir** > **Scriptable**.
+3. Pulsa **Add to My Scripts** (añadir a mis scripts). Verás código: es normal, no tienes que tocar nada.
 
-<img src="img/05-open-with.png" width="220"> <img src="img/06-import.png" width="220">
+<img src="img/03-file.png" width="220"> <img src="img/04-share.png" width="220"> <img src="img/05-import.png" width="220">
 
 ¿No funciona? Usa el [método alternativo](#método-alternativo).
 
 ## 4. Instala los widgets
 
-En Scriptable, pulsa **SportWidgets**. Se abre el instalador: pulsa **Instalar**.
+1. Pulsa ▶, abajo a la derecha. Si has cerrado esa pantalla, abre Scriptable y pulsa la tarjeta **SportWidgets**.
+2. Pulsa **Instalar** y espera a que aparezca **Instalado**.
 
-<img src="img/07-install.png" width="220">
+<img src="img/06-run.png" width="220"> <img src="img/07-install.png" width="220"> <img src="img/08-installed.png" width="220">
 
 ## 5. Conecta tus datos de Garmin
 
 El instalador te pide tu **clave personal**. Es gratuita y cada persona usa la suya.
 
-1. Pulsa **Crear mi clave**. Se abre [esta página de Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken): inicia sesión.
-2. Pulsa **Create Key** (crear clave) y acepta las condiciones.
-3. Elige la caducidad: 30, 90 o 180 días, o un año. Cuando caduque tendrás que crear otra.
-4. **Copia la clave**: Garmin solo la muestra una vez. Si la pierdes, bórrala y crea otra.
-5. Cierra la página, pega la clave en el instalador y pulsa **Guardar**.
+### Abre la pantalla de la clave
 
-<img src="img/02-garmin-key-page.png" width="220"> <img src="img/03-garmin-key-options.png" width="220"> <img src="img/08-key.png" width="220">
+Aparece sola al terminar la instalación. Si la has cerrado, abre Scriptable, pulsa **SportWidgets** y elige **Clave de Garmin**.
+
+<img src="img/09-menu.png" width="220"> <img src="img/10-key-start.png" width="220">
+
+### Crea la clave en Garmin
+
+1. Pulsa **Crear mi clave**. Se abre [esta página de Garmin Connect](https://connect.garmin.com/app/settings/personalApiToken): inicia sesión.
+2. Pulsa **Crear clave** y acepta las condiciones.
+3. Elige la caducidad: 30, 90 o 180 días, o un año. Cuando caduque tendrás que crear otra. Pulsa **Crear**.
+4. Pulsa **Copiar** y después **Hecho**. Garmin solo muestra la clave una vez.
+
+<img src="img/11-garmin-key-create.png" width="220"> <img src="img/12-garmin-key-options.png" width="220"> <img src="img/13-garmin-key-copy.png" width="220">
+
+### Pégala en el instalador
+
+1. Cierra la página de Garmin: volverás a Scriptable.
+2. Pega la clave en el instalador y pulsa **Guardar**. Debe aparecer **Clave correcta**.
+
+<img src="img/14-key-paste.png" width="220"> <img src="img/15-key-ok.png" width="220">
+
+<details>
+<summary><b>¿Garmin dice que ya tienes una clave activa?</b></summary>
+
+Garmin solo permite **una clave a la vez** y no vuelve a mostrarla.
+
+- Si la tienes guardada, úsala: pulsa **Ya tengo la clave**.
+- Si la has perdido, pulsa **Eliminar** y crea otra. La anterior dejará de funcionar en cualquier otra aplicación donde la uses.
+- Para sustituir la que ya estaba guardada en el iPhone: **SportWidgets** > **Clave de Garmin** > **Cambiar la clave**.
+
+<img src="img/21-garmin-key-existing.png" width="220"> <img src="img/22-key-change.png" width="220">
+
+</details>
 
 > 🔒 **La clave es como una contraseña.** No la compartas ni la publiques en capturas o issues. Se guarda en el llavero de tu iPhone y solo se envía a Garmin.
 
 ## 6. Pon el widget en la pantalla de inicio
 
-1. Mantén pulsado un hueco de la pantalla de inicio.
-2. Pulsa **Editar** > **Añadir widget** y busca **Scriptable**.
-3. Elige el tamaño y pulsa **Añadir widget**.
-4. Mantén pulsado el widget nuevo > **Editar widget**.
-5. En **Script**, elige `Weekly Km` o `RunPet`.
+1. Mantén pulsado un hueco de la pantalla de inicio y pulsa **Editar** > **Añadir widget**.
+2. Busca **Scriptable**.
+3. Desliza para elegir el tamaño y pulsa **Añadir widget**.
 
-<img src="img/09-add-widget.png" width="220"> <img src="img/10-edit-widget.png" width="220"> <img src="img/11-home.png" width="220">
+<img src="img/16-add-widget-menu.png" width="220"> <img src="img/17-search-scriptable.png" width="220"> <img src="img/18-choose-size.png" width="220">
+
+4. Mantén pulsado el widget nuevo > **Editar widget**.
+5. En **Script**, elige `RunPet` o `Weekly Km`. Deja **Parameter** vacío o [personalízalo](#personalizar).
+
+<img src="img/19-edit-widget.png" width="220"> <img src="img/20-home.png" width="220">
 
 ¡Listo! iOS decide cuándo se actualiza, normalmente cada 15-30 minutos.
 
 ## Personalizar
 
-Abre **SportWidgets** > **Personalizar un widget**, elige las opciones y se copiará un texto. Pégalo en **Editar widget** > **Parameter**.
+Los colores, el diseño y otras opciones se escriben en el campo **Parameter** del widget. Si lo dejas vacío, se usan los valores normales.
 
-| Widget | Formato | Ejemplo |
-|---|---|---|
-| Km semanales | `estilo,atleta,pose` | `gameboy,f,3` |
-| RunPet | `diseño,colores,nacimiento` | `b,paper,2026-01-01` |
+1. Consigue el texto de una de estas dos formas:
+   - **Con ayuda:** abre **SportWidgets** > **Personalizar un widget** y elige las opciones. El texto se copia solo.
+   - **A mano:** búscalo en la tabla de abajo.
+2. En la pantalla de inicio, mantén pulsado el widget > **Editar widget**.
+3. Pega o escribe el texto en **Parameter**, el campo marcado en rojo, y toca fuera para cerrar.
 
-En RunPet, el diseño es `a` (mascota protagonista), `b` (barras de esfuerzo) o `c` (barras de km), y los colores `arcade`, `paper` o `retro`.
+<img src="img/09-menu.png" width="220"> <img src="img/23-parameter.png" width="220">
+
+| Widget | Script | Formato | Ejemplo | Todas las opciones |
+|---|---|---|---|---|
+| Km semanales | `Weekly Km` | `estilo,atleta,pose` | `gameboy,f,3` | [Ver parámetros](../widgets/es/weekly-km.md) |
+| RunPet | `RunPet` | `diseño,colores,nacimiento` | `b,paper,2026-01-01` | [Ver parámetros](../widgets/es/runpet.md) |
 
 La primera vez que abras **RunPet** dentro de Scriptable te preguntará si quieres cargar todo tu historial. Tarda uno o dos minutos: deja la app abierta. Si ves **CARGANDO** en el widget, aún falta historial por leer.
 

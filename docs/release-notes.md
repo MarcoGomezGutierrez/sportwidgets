@@ -7,11 +7,11 @@
 
 1. Instala **[Scriptable](https://apps.apple.com/app/scriptable/id1405459188)** (gratis) desde la App Store y ábrela una vez.
 2. Desde el iPhone, descarga **[SportWidgets.scriptable](https://github.com/{{repo}}/releases/download/{{tag}}/SportWidgets.scriptable)**: es el único archivo que necesitas.
-3. Abre el archivo con Scriptable y añádelo.
-4. Ejecuta **SportWidgets** dentro de Scriptable: instala los widgets y te ayuda a crear tu [clave de Garmin](https://connect.garmin.com/app/settings/personalApiToken).
+3. En **Archivos > Descargas**, mantén pulsado el archivo > **Compartir > Scriptable > Add to My Scripts**.
+4. Pulsa ▶: instala los widgets y te ayuda a crear tu [clave de Garmin](https://connect.garmin.com/app/settings/personalApiToken).
 5. Añade un widget de Scriptable a la pantalla de inicio, mantenlo pulsado > **Editar widget** y en **Script** elige `RunPet` o `Weekly Km`.
 
-{{shot:05-open-with.png}} {{shot:07-install.png}} {{shot:10-edit-widget.png}}
+{{shot:04-share.png}} {{shot:06-run.png}} {{shot:19-edit-widget.png}}
 
 **¿Ya lo tenías?** Abre SportWidgets en Scriptable y pulsa **Instalar o actualizar**.
 
@@ -21,8 +21,8 @@
 
 1. Install **[Scriptable](https://apps.apple.com/app/scriptable/id1405459188)** (free) and open it once.
 2. On the iPhone, download **[SportWidgets.scriptable](https://github.com/{{repo}}/releases/download/{{tag}}/SportWidgets.scriptable)**, the only file you need.
-3. Open it with Scriptable and add it.
-4. Run **SportWidgets** inside Scriptable: it installs the widgets and helps you create your [Garmin key](https://connect.garmin.com/app/settings/personalApiToken).
+3. In **Files > Downloads**, long press the file > **Share > Scriptable > Add to My Scripts**.
+4. Tap ▶: it installs the widgets and helps you create your [Garmin key](https://connect.garmin.com/app/settings/personalApiToken).
 5. Add a Scriptable widget to the home screen, long press it > **Edit Widget** and choose `RunPet` or `Weekly Km` as the **Script**.
 
 ## Cambios / Changes

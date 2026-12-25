@@ -131,6 +131,20 @@ const carry = app => ({ files: app.files, keychain: app.keychain });
     ok('alternative method of ' + lang + '.md installs the installer', app.files.get(CLOUD + 'SportWidgets.js').equals(fs.readFileSync(path.join(V1, 'SportWidgets.js'))));
   }
 
+  // ---- the parameter pages (docs/widgets) list every value of the catalog, and no link or picture of the docs is broken ----
+  const docs = path.join(__dirname, '..', 'docs');
+  for (const lang of ['es', 'en']) {
+    const guide = text(path.join(docs, 'install'), lang + '.md'), pages = [[path.join(docs, 'install'), guide]], missing = [];
+    for (const w of JSON.parse(text(V1, 'manifest.json')).widgets.filter(x => x.parameters.length)) {
+      const page = path.join(docs, 'widgets', lang, w.id + '.md'), body = fs.existsSync(page) ? fs.readFileSync(page, 'utf8') : '';
+      pages.push([path.dirname(page), body]);
+      if (!guide.includes('../widgets/' + lang + '/' + w.id + '.md')) missing.push(w.id + ' in the guide table');
+      for (const o of w.parameters.flatMap(p => p.options)) if (o.value && !body.includes('`' + o.value + '`')) missing.push(w.id + ': ' + o.value);
+    }
+    for (const [dir, body] of pages) for (const m of body.matchAll(/(?:src="|\]\()([^")#]+)/g)) if (!/^https?:/.test(m[1]) && !fs.existsSync(path.join(dir, m[1]))) missing.push(m[1]);
+    ok('parameter pages in ' + lang + ' are complete', missing.length === 0, missing);
+  }
+
   // ---- weekly km in both languages, and the old style name ----
   const weekly = text(V1, 'weekly-km.js'), draw = async (language, parameter, body) => {
     const a = createApp({ language, parameter, keychain: new Map([[KEY, 'GOODKEY']]), http: r => r.url.endsWith('/token') ? { status: 200, body: jwt } : body });
