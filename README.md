@@ -33,7 +33,7 @@ Parameter: `estilo,atleta,pose`
 
 | Campo | Valores |
 |---|---|
-| estilo | `arcade`, `gameboy`, `paper` |
+| estilo | `arcade`, `gameboy`, `paper`, `neon` |
 | atleta | `m` (hombre), `f` (mujer) |
 | pose | `1`, `2`, `3`, `4` |
 

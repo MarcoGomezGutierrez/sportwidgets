@@ -19,7 +19,7 @@ const save = (name, png) => { fs.writeFileSync(path.join(out, name), png); conso
     await app.run(weekly);
     ['small', 'medium', 'large'].forEach((kind, i) => { const m = app.images[i]; save('widget-weekly-km-' + kind + suffix + '.png', rectsToPng(m.width, m.height, m.rects, { scale: 2, radius: 22 })) });
     // one picture per Parameter value, for docs/widgets
-    for (const [name, parameter] of [['gameboy', 'gameboy'], ['paper', 'paper'], ['athlete-f', 'arcade,f'], ['pose-2', 'arcade,m,2'], ['pose-3', 'arcade,m,3'], ['pose-4', 'arcade,m,4']]) {
+    for (const [name, parameter] of [['gameboy', 'gameboy'], ['paper', 'paper'], ['neon', 'neon'], ['athlete-f', 'arcade,f'], ['pose-2', 'arcade,m,2'], ['pose-3', 'arcade,m,3'], ['pose-4', 'arcade,m,4']]) {
       const variant = createApp({ Date: FixedDate, language, parameter });
       await variant.run(weekly);
       const m = variant.images[1];
@@ -38,7 +38,7 @@ const save = (name, png) => { fs.writeFileSync(path.join(out, name), png); conso
   const week = [0, 1, 2, 3, 4, 5, 6].map(i => ({ date: 'd' + i, km: [8, 10, 2, 13, 12, 0, 0][i], effort: [90, 120, 60, 150, 80, 0, 0][i], active: i < 5, gym: i === 1, sports: sports[i], future: i > 4 }));
   const data = { pet, week, weekTotal: 45, birth, userKey: '424242', pending: false, offline: false };
   const pictures = [['small', 'small', 'a'], ['small-b', 'small', 'b'], ['small-c', 'small', 'c'], ['medium-a', 'medium', 'a'], ['medium-b', 'medium', 'b'], ['medium-c', 'medium', 'c'],
-    ['large', 'large', 'a'], ['large-b', 'large', 'b'], ['large-c', 'large', 'c'], ['paper', 'medium', 'b', 'paper'], ['retro', 'medium', 'b', 'retro']];
+    ['large', 'large', 'a'], ['large-b', 'large', 'b'], ['large-c', 'large', 'c'], ['paper', 'medium', 'b', 'paper'], ['retro', 'medium', 'b', 'retro'], ['neon', 'medium', 'b', 'neon']];
   for (const [name, kind, layout, palette = 'arcade'] of pictures) {
     for (const [language, suffix] of [['es', ''], ['en', '-en']]) {
       const m = ui.render(kind, { layout, palette }, data, language);

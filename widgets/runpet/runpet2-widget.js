@@ -6,7 +6,7 @@
 //   layout:  a | b | c, three designs for every size (small, medium, large): a = the pet is the protagonist, b = a different arrangement
 //            with the weekly chart (medium and large) or a mini chart (small) whose bars measure effort, c = like b but the bars measure km
 //            (a day without km, like yoga, has no bar, only its icons)
-//   palette: arcade | paper | retro
+//   palette: arcade | paper | retro | neon
 //   birth:   YYYY-MM-DD, or "first". By default the pet is born the day it is created. With a date the pet is born then and
 //            your history since that day is loaded. With "first" it is born on the day of your first Garmin activity.
 //   Examples: a,arcade   |   b,paper,2026-01-01   |   a,arcade,first

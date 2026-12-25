@@ -9,7 +9,7 @@
 | Posición | Parámetro | Valores | Si lo dejas vacío |
 |---|---|---|---|
 | 1 | Diseño | `a` (mascota protagonista), `b` (barras de esfuerzo), `c` (barras de km) | `a` |
-| 2 | Colores | `arcade`, `paper`, `retro` | `arcade` |
+| 2 | Colores | `arcade`, `paper`, `retro`, `neon` | `arcade` |
 | 3 | Nacimiento de la mascota | `first` o una fecha `AAAA-MM-DD` | Se mantiene la mascota que ya tengas; si es nueva, nace hoy |
 
 Escribe los valores en ese orden, separados por comas. Para cambiar solo uno, deja vacíos los anteriores: `,retro` cambia solo los colores.
@@ -26,9 +26,13 @@ Escribe los valores en ese orden, separados por comas. Para cambiar solo uno, de
 
 ## Colores
 
-| `arcade` | `paper` | `retro` |
-|---|---|---|
-| <img src="../../install/img/widget-runpet-medium-b.png" width="220"> | <img src="../../install/img/widget-runpet-paper.png" width="220"> | <img src="../../install/img/widget-runpet-retro.png" width="220"> |
+| `arcade` | `paper` |
+|---|---|
+| <img src="../../install/img/widget-runpet-medium-b.png" width="220"> | <img src="../../install/img/widget-runpet-paper.png" width="220"> |
+
+| `retro` | `neon` |
+|---|---|
+| <img src="../../install/img/widget-runpet-retro.png" width="220"> | <img src="../../install/img/widget-runpet-neon.png" width="220"> |
 
 ## Nacimiento
 

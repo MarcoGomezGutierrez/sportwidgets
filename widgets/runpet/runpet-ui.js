@@ -65,7 +65,9 @@ const PALETTES = {
   arcade: { bg: "#14182a", track: "#2a3050", label: "#9aa0c8", lv: "#ffd75e", xp: "#5ec6a0", streak: "#ff9f43", text: "#e8e8ff", today: "#ffd75e", gym: "#e8e8ff", card: "#1b2140", cardEdge: "#262d52", heart: "#ff4d5e", heartOff: "#2c3354", shadow: "#0e1120", good: "#7dffb0", warn: "#ffd75e", bad: "#ff6a5e", onTrack: "#e8e8ff", onFill: "#14182a" },
   // retro: four greens like an old handheld LCD; mono = the creature is redrawn with the same four shades
   retro:  { bg: "#8bac0f", track: "#7c9a0e", label: "#306230", lv: "#0f380f", xp: "#306230", streak: "#0f380f", text: "#0f380f", today: "#0f380f", gym: "#0f380f", card: "#9bbc0f", cardEdge: "#306230", heart: "#0f380f", heartOff: "#7c9a0e", shadow: "#7c9a0e", onTrack: "#0f380f", onFill: "#9bbc0f", mono: ["#0f380f", "#306230", "#8bac0f", "#9bbc0f"] },
-  paper:  { bg: "#f4ecd8", track: "#d9cfb4", label: "#5d5d6b", lv: "#b13e53", xp: "#3b5dc9", streak: "#b13e53", text: "#1a1c2c", today: "#b13e53", gym: "#1a1c2c", card: "#ece2c8", cardEdge: "#d9cfb4", heart: "#c9304a", heartOff: "#d9cfb4", shadow: "#c9bf9f", good: "#2f7d4f", warn: "#a8741a", bad: "#b13e53", onTrack: "#1a1c2c", onFill: "#f4ecd8" }
+  paper:  { bg: "#f4ecd8", track: "#d9cfb4", label: "#5d5d6b", lv: "#b13e53", xp: "#3b5dc9", streak: "#b13e53", text: "#1a1c2c", today: "#b13e53", gym: "#1a1c2c", card: "#ece2c8", cardEdge: "#d9cfb4", heart: "#c9304a", heartOff: "#d9cfb4", shadow: "#c9bf9f", good: "#2f7d4f", warn: "#a8741a", bad: "#b13e53", onTrack: "#1a1c2c", onFill: "#f4ecd8" },
+  // neon: same colors as the neon style of the weekly km widget
+  neon:   { bg: "#1b0b2e", track: "#43246b", label: "#b39ddb", lv: "#00e5ff", xp: "#00e5ff", streak: "#ff9a3c", text: "#ffffff", today: "#ff2e97", gym: "#ffffff", card: "#26113f", cardEdge: "#5a2f8f", heart: "#ff2e97", heartOff: "#43246b", shadow: "#12061f", good: "#5dffb0", warn: "#ffd75e", bad: "#ff6a6a", onTrack: "#ffffff", onFill: "#1b0b2e" }
 };
 
 // ---------- drawing primitives (DrawContext, Color, Rect and Size come from Scriptable or from the Node preview) ----------

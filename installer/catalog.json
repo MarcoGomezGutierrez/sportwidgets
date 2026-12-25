@@ -18,7 +18,8 @@
           "options": [
             { "value": "arcade", "label": { "es": "Arcade (oscuro)", "en": "Arcade (dark)" } },
             { "value": "gameboy", "label": { "es": "Consola verde", "en": "Green handheld" } },
-            { "value": "paper", "label": { "es": "Papel (claro)", "en": "Paper (light)" } }
+            { "value": "paper", "label": { "es": "Papel (claro)", "en": "Paper (light)" } },
+            { "value": "neon", "label": { "es": "Neón (morado)", "en": "Neon (purple)" } }
           ]
         },
         {
@@ -60,7 +61,8 @@
           "options": [
             { "value": "arcade", "label": { "es": "Arcade (oscuro)", "en": "Arcade (dark)" } },
             { "value": "paper", "label": { "es": "Papel (claro)", "en": "Paper (light)" } },
-            { "value": "retro", "label": { "es": "Retro (verde)", "en": "Retro (green)" } }
+            { "value": "retro", "label": { "es": "Retro (verde)", "en": "Retro (green)" } },
+            { "value": "neon", "label": { "es": "Neón (morado)", "en": "Neon (purple)" } }
           ]
         },
         {

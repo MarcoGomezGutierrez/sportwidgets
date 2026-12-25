@@ -9,7 +9,7 @@
 | Position | Parameter | Values | If left empty |
 |---|---|---|---|
 | 1 | Layout | `a` (big pet), `b` (effort bars), `c` (km bars) | `a` |
-| 2 | Colors | `arcade`, `paper`, `retro` | `arcade` |
+| 2 | Colors | `arcade`, `paper`, `retro`, `neon` | `arcade` |
 | 3 | Birth of the pet | `first` or a date `YYYY-MM-DD` | The pet you already have is kept; a new one is born today |
 
 Write the values in that order, separated by commas. To change only one, leave the previous ones empty: `,retro` changes only the colors.
@@ -26,9 +26,13 @@ Write the values in that order, separated by commas. To change only one, leave t
 
 ## Colors
 
-| `arcade` | `paper` | `retro` |
-|---|---|---|
-| <img src="../../install/img/widget-runpet-medium-b-en.png" width="220"> | <img src="../../install/img/widget-runpet-paper-en.png" width="220"> | <img src="../../install/img/widget-runpet-retro-en.png" width="220"> |
+| `arcade` | `paper` |
+|---|---|
+| <img src="../../install/img/widget-runpet-medium-b-en.png" width="220"> | <img src="../../install/img/widget-runpet-paper-en.png" width="220"> |
+
+| `retro` | `neon` |
+|---|---|
+| <img src="../../install/img/widget-runpet-retro-en.png" width="220"> | <img src="../../install/img/widget-runpet-neon-en.png" width="220"> |
 
 ## Birth
 

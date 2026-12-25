@@ -5,7 +5,7 @@
 // Texts are in Spanish or English depending on the language of the iPhone.
 //
 // Widget Parameter (optional): "style,athlete,pose"
-//   style:   arcade | gameboy | paper   ("papel", the old name of paper, still works)
+//   style:   arcade | gameboy | paper | neon   ("papel", the old name of paper, still works)
 //   athlete: m (man) | f (woman)
 //   pose:    1 | 2 | 3 | 4
 //   Example: gameboy,f,3
@@ -17,7 +17,8 @@ const POSES = [0.12, 0.3, 0.55, 0.8];
 const STYLES = {
   arcade: { bg: "#1a1c2c", bd: "#333c57", tx: "#f4f4f4", lb: "#ffcd75", un: "#ef7d57", on: "#a7f070", td: "#ffcd75", off: "#333c57", mu: "#94b0c2", shoe: "#f4f4f4", eye: "#1a1c2c", sk: "#f4b78e", skd: "#c98a63", gb: false },
   gameboy: { bg: "#9bbc0f", bd: "#306230", tx: "#0f380f", lb: "#306230", un: "#306230", on: "#306230", td: "#0f380f", off: "#8bac0f", mu: "#306230", shoe: "#0f380f", eye: "#9bbc0f", sk: "#0f380f", skd: "#306230", gb: true },
-  paper: { bg: "#f4ecd8", bd: "#1a1c2c", tx: "#1a1c2c", lb: "#b13e53", un: "#b13e53", on: "#3b5dc9", td: "#b13e53", off: "#d9cfb4", mu: "#5d5d6b", shoe: "#1a1c2c", eye: "#1a1c2c", sk: "#f4b78e", skd: "#c98a63", gb: false }
+  paper: { bg: "#f4ecd8", bd: "#1a1c2c", tx: "#1a1c2c", lb: "#b13e53", un: "#b13e53", on: "#3b5dc9", td: "#b13e53", off: "#d9cfb4", mu: "#5d5d6b", shoe: "#1a1c2c", eye: "#1a1c2c", sk: "#f4b78e", skd: "#c98a63", gb: false },
+  neon: { bg: "#1b0b2e", bd: "#ff2e97", tx: "#ffffff", lb: "#00e5ff", un: "#ff2e97", on: "#00e5ff", td: "#ff2e97", off: "#43246b", mu: "#b39ddb", shoe: "#ffffff", eye: "#1b0b2e", sk: "#f4b78e", skd: "#c98a63", gb: false }
 };
 const ATHLETES = {
   m: { hair: "#38271f", band: "#b13e53", top: "#ef7d57", topd: "#b5532f", bo: "#3b5dc9" },

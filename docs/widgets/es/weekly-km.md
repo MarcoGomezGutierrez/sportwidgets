@@ -8,7 +8,7 @@
 
 | Posición | Parámetro | Valores | Si lo dejas vacío |
 |---|---|---|---|
-| 1 | Estilo | `arcade`, `gameboy`, `paper` | `arcade` |
+| 1 | Estilo | `arcade`, `gameboy`, `paper`, `neon` | `arcade` |
 | 2 | Atleta | `m` (hombre), `f` (mujer) | `m` |
 | 3 | Pose del corredor | `1`, `2`, `3`, `4` | `1` |
 
@@ -16,9 +16,13 @@ Escribe los valores en ese orden, separados por comas. Para cambiar solo uno, de
 
 ## Estilo
 
-| `arcade` | `gameboy` | `paper` |
-|---|---|---|
-| <img src="../../install/img/widget-weekly-km-medium.png" width="240"> | <img src="../../install/img/widget-weekly-km-gameboy.png" width="240"> | <img src="../../install/img/widget-weekly-km-paper.png" width="240"> |
+| `arcade` | `gameboy` |
+|---|---|
+| <img src="../../install/img/widget-weekly-km-medium.png" width="240"> | <img src="../../install/img/widget-weekly-km-gameboy.png" width="240"> |
+
+| `paper` | `neon` |
+|---|---|
+| <img src="../../install/img/widget-weekly-km-paper.png" width="240"> | <img src="../../install/img/widget-weekly-km-neon.png" width="240"> |
 
 ## Atleta
 

@@ -8,7 +8,7 @@
 
 | Position | Parameter | Values | If left empty |
 |---|---|---|---|
-| 1 | Style | `arcade`, `gameboy`, `paper` | `arcade` |
+| 1 | Style | `arcade`, `gameboy`, `paper`, `neon` | `arcade` |
 | 2 | Athlete | `m` (man), `f` (woman) | `m` |
 | 3 | Runner pose | `1`, `2`, `3`, `4` | `1` |
 
@@ -16,9 +16,13 @@ Write the values in that order, separated by commas. To change only one, leave t
 
 ## Style
 
-| `arcade` | `gameboy` | `paper` |
-|---|---|---|
-| <img src="../../install/img/widget-weekly-km-medium-en.png" width="240"> | <img src="../../install/img/widget-weekly-km-gameboy-en.png" width="240"> | <img src="../../install/img/widget-weekly-km-paper-en.png" width="240"> |
+| `arcade` | `gameboy` |
+|---|---|
+| <img src="../../install/img/widget-weekly-km-medium-en.png" width="240"> | <img src="../../install/img/widget-weekly-km-gameboy-en.png" width="240"> |
+
+| `paper` | `neon` |
+|---|---|
+| <img src="../../install/img/widget-weekly-km-paper-en.png" width="240"> | <img src="../../install/img/widget-weekly-km-neon-en.png" width="240"> |
 
 ## Athlete
 
